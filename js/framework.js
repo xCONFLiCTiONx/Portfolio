@@ -392,8 +392,8 @@
                 `;
             }
             if (!sidebarEl.querySelector('#profile-cert-box')) {
-                const certUrl = toRelativeUrl('certs/xCONFLiCTiONx.cer');
-                const certGuideUrl = toRelativeUrl('certs/');
+                const certUrl = toRelativeUrl('xsoft/xCONFLiCTiONx.cer');
+                const certGuideUrl = toRelativeUrl('xsoft/');
                 const certBox = document.createElement('div');
                 certBox.id = 'profile-cert-box';
                 certBox.style.cssText = 'margin-top:16px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);font-size:12px;';
