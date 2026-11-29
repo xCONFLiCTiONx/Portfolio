@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /xsoft/
 
 Sitemap: https://xconflictionx.cc/sitemap.xml
