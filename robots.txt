@@ -1,5 +1,20 @@
-User-agent: *
+
+User-agent: Googlebot
 Allow: /
-Disallow: /xsoft/
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: MSNBot
+Allow: /
+
+User-agent: *
+Disallow: /
 
 Sitemap: https://xconflictionx.cc/sitemap.xml
