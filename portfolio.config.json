@@ -226,6 +226,18 @@
                 },
     "videos":  [
                    {
+                       "id":  "xreponotes",
+                       "title":  "xRepoNotes",
+                       "youtubeUrl":  "https://youtu.be/wgeLbjR5uI8",
+                       "description":  "xRepoNotes is a dark-themed Markdown sticky-notes and repository notebook suite for Windows, Android, and xServer that keeps project ideas, checklists, and…",
+                       "tags":  [
+                                    "Windows",
+                                    "xSoftware"
+                                ],
+                       "date":  "2026",
+                       "enabled":  true
+                   },
+                   {
                        "id":  "xprivacyguard",
                        "title":  "xPrivacyGuard",
                        "youtubeUrl":  "https://youtu.be/2dq1PIUUpqU",
