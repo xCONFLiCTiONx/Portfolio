@@ -1,27 +1,75 @@
 # Portable Static Portfolio Framework
 
-A portable, configurable static GitHub-backed developer portfolio framework. Configure the supplied site metadata, deploy it to a static hosting service, and add custom browser utilities without modifying the core framework.
+**A zero-build, JSON-configured static developer portfolio and client-side browser-utility framework backed by the GitHub API.**
+
+Fork the repository, edit a single `portfolio.config.json` file, and deploy straight to Cloudflare Pages, GitHub Pages, Netlify, or any static host—getting a shared site shell, live GitHub repository integration, a video showcase, and a modular directory of privacy-first browser tools without touching core framework code.
 
 ---
 
-## 🚀 Features
+## Why Portable Static Portfolio Framework?
 
-- **Centralized Configuration**: All site metadata, GitHub identity, navigation, social links, and tools are defined in a single file (`portfolio.config.json`).
-- **Shared Site Shell**: Reusable header, sidebar profile card, and footer managed dynamically across all pages.
-- **Independent Layout Controls**: Each tool can independently enable or disable `header`, `sidebar`, and `footer` via 3 boolean settings in `portfolio.config.json`.
-- **Dynamic Tools Directory**: Tools are registered via configuration and automatically render on the `Tools` page.
-- **Zero-Build Static Hosting**: Runs pure HTML, CSS, and vanilla JavaScript with no runtime servers, Node.js, databases, or build steps required for deployment.
-- **Tailwind CSS Integration**: Ships with production-compiled CSS for tools, plus an optional CLI workflow for customization.
-- **GitHub API Integration**: Automatically loads profile avatar, bio, repositories, and issue selector based on configured GitHub username.
-- **Portable Relative Paths**: Fully compatible with subdirectory deployments (e.g. GitHub Pages project pages or custom domains).
-- **Optional Worker Backends**: Supports standalone client-side tools as well as optional Cloudflare Worker backends (e.g. for API proxying or website scanning).
+- **Modern portfolio templates overcomplicate static sites** — heavy SSG pipelines, CMS backends, and fragile dependency trees break just to publish a personal site.
+- **Adding standalone web utilities usually means duplicating chrome** — headers, sidebars, footers, and themes drift out of sync across subpages.
+- **Online utility websites upload your files to mystery servers** — everyday PDF, image, and privacy-audit tools should run locally in the browser.
+- **This framework stays 100% static and modular** — one JSON config drives your identity, navigation, videos, and per-tool layouts with pre-compiled Tailwind CSS ready to deploy out of the box.
 
 ---
 
-## 🛠️ Quick Start
+## Key Features
+
+- **Single-File Centralized Configuration** — Control site metadata, GitHub username, navigation links, social profiles, video showcase entries, and registered tools from `portfolio.config.json`.
+- **Dynamic Shared Shell with 8 Layout Modes** — Reusable header, sidebar profile card, and footer injected across pages, with independent boolean layout controls (`header`, `sidebar`, `footer`) per tool.
+- **Built-In Client-Side Utility Suite** — Ships with browser-based tools including **Local PDF Studio**, **Image Tool**, **SEO Generator**, **Security Audit Studio**, **Privacy Test**, **Tunnel Test Tool**, **Allow Copy-Paste Tester**, **Auto Complete Test Suite**, **Zero Hour** (cybersecurity escape room), and **BlackBox Shell** (CLI diagnostic workbench).
+- **Live GitHub API Integration & Video Showcase** — Automatically renders your GitHub avatar, bio, and repositories alongside a configurable project video showcase page (`videos/`).
+- **Zero-Build Deployment with Optional Tailwind CLI** — Pure HTML, CSS, and vanilla JavaScript with pre-compiled production CSS (`css/tailwind-output.css`) and portable relative paths for root or subdirectory hosting.
+- **Optional Serverless Worker Extensions** — Keeps the core site 100% static while supporting optional Cloudflare Workers or Pages Functions (such as `functions/api/gpc-status.js` or `sitegrade-worker`) when server-side header audits are needed.
+
+---
+
+## Platforms & Components
+
+| Component | Path | What It Does |
+|---|---|---|
+| **Core Framework & Config** | `portfolio.config.json`, `js/framework.js` | Loads site metadata, builds the shared header/sidebar/footer shell, and powers dynamic navigation and GitHub data. |
+| **Browser Tools Directory** | `tools/*` | Modular client-side utilities (PDF Studio, Image Tool, SEO Generator, Security Audit, Privacy Test, Tunnel Test, Zero Hour, BlackBox Shell, etc.). |
+| **Video Showcase** | `videos/` | Filterable project video gallery driven by `portfolio.config.json` and `videos/videos-data.js`. |
+| **Optional Edge Functions** | `functions/`, `tools/site-grade/sitegrade-worker/` | Optional Cloudflare Pages Functions / Workers for HTTP header and GPC inspection. |
+
+---
+
+## How It Works
+
+1. **Configure One JSON File** — Update your site name, description, GitHub username, navigation, and tool entries in `portfolio.config.json`.
+2. **Add Custom Tools Without Editing Core Code** — Copy `tools/example-tool/`, include `../../js/framework.js`, and register the tool path and layout booleans in `portfolio.config.json`.
+3. **Customize Styles Optionally** — Ship immediately with the included minified Tailwind output, or run `npm run watch:css` when editing utility classes.
+4. **Deploy Anywhere Static** — Push to Cloudflare Pages, GitHub Pages, Netlify, Vercel, or any static HTTP server with zero backend runtime required.
+
+---
+
+## Privacy & Security
+
+- **Client-Side Tool Execution** — Utilities like Local PDF Studio and Image Tool process files directly in browser memory—documents and images never leave your device.
+- **Zero Backend Database or Tracking Lock-In** — Pure static hosting with no server-side user database or mandatory analytics.
+- **Dedicated Privacy & Security Audit Tools** — Includes interactive suites for testing WebRTC leaks, browser fingerprinting, content blocking, and Global Privacy Control (GPC).
+- **Open & Inspectable** — Licensed under GPL-3.0 with plain HTML, CSS, and vanilla JavaScript.
+
+---
+
+## How It Compares
+
+| Capability | Typical Developer Portfolio Templates | Portable Static Portfolio Framework |
+|---|---|---|
+| **Build & Hosting Requirements** | Node SSG build pipelines or CMS servers | Zero-build static HTML/CSS/JS ready for any host |
+| **Adding Interactive Tools** | Hardcoded pages & duplicated layouts | Register in `portfolio.config.json` with per-tool layout toggles |
+| **Included Browser Utilities** | None | 10+ local-first privacy, PDF, image, SEO & security tools |
+| **Subdirectory Portability** | Often breaks outside root `/` | Portable relative paths for custom domains or project pages |
+
+---
+
+## Quick Start
 
 ### 1. Configure
-Fork this repository, open `portfolio.config.json` at the root directory, and customize your site identity:
+Fork the repository, open `portfolio.config.json`, and customize your identity:
 
 ```json
 {
@@ -38,78 +86,27 @@ Fork this repository, open `portfolio.config.json` at the root directory, and cu
 ```
 
 ### 2. Deploy
-Deploy the repository as static files to any hosting service. Pre-compiled production CSS is included out-of-the-box, so no build step is required for deployment:
-- Cloudflare Pages
-- GitHub Pages
-- Netlify / Vercel
-- Any static HTTP server
+Deploy the repository directly as static files to **Cloudflare Pages**, **GitHub Pages**, **Netlify**, **Vercel**, or any static HTTP server.
 
 ---
 
-## 💻 Local Development & Tailwind CSS Setup
+## Local Development & Tailwind CSS Setup
 
-If you are modifying utility styles, customizing themes, or building new tools that use Tailwind CSS, follow these steps in the root directory:
+If you are modifying utility styles or building new tools that use Tailwind CSS:
 
-### Step 1: Initial Repository Setup
-If you are setting up the project from scratch or installing Tailwind for the first time:
-```bash
-npm init -y
-npm install -D tailwindcss
-npx tailwindcss init
-```
-
-If you are cloning this repository with `package.json` already present, simply run:
 ```bash
 npm install
+npm run build:css    # Compile minified production CSS
+npm run watch:css    # Watch mode for live re-compilation
 ```
-
-### Step 2: Build & Watch Scripts
-Use the NPM scripts defined in `package.json` to compile production CSS or watch for live changes:
-
-- **Build Production Minified CSS:**
-  ```bash
-  npm run build:css
-  ```
-
-- **Watch Mode (Live re-compilation during development):**
-  ```bash
-  npm run watch:css
-  ```
-
-- **Manual Tailwind CLI Command:**
-  ```bash
-  npx tailwindcss -i ./css/main.css -o ./css/tailwind-output.css --minify
-  ```
 
 ---
 
-## 🧰 Creating a New Tool
+## Creating a New Tool & Layout Controls
 
-Adding a new tool to your portfolio requires **zero modifications** to core framework code:
-
-### Step 1: Copy the Example Directory
-Copy the example tool folder:
-```text
-/tools/example-tool/
-```
-to a new directory:
-```text
-/tools/my-tool/
-```
-
-### Step 2: Edit Tool Files
-Modify `index.html`, `tool.js`, and `tool.css` inside `/tools/my-tool/`. Make sure `index.html` references the framework script:
-```html
-<script src="../../js/framework.js"></script>
-```
-
-If your tool relies on Tailwind CSS, point its stylesheet link to the compiled production CSS:
-```html
-<link rel="stylesheet" href="../../css/tailwind-output.css" />
-```
-
-### Step 3: Register in Configuration
-Add one entry to the `tools` array in `portfolio.config.json`:
+1. Copy `/tools/example-tool/` to `/tools/my-tool/`.
+2. Reference `<script src="../../js/framework.js"></script>` (and optionally `<link rel="stylesheet" href="../../css/tailwind-output.css" />`) in `index.html`.
+3. Add an entry to the `tools` array in `portfolio.config.json` with independent layout flags (`header`, `sidebar`, `footer` — all 8 boolean combinations are supported):
 
 ```json
 {
@@ -129,46 +126,8 @@ Add one entry to the `tools` array in `portfolio.config.json`:
 }
 ```
 
-### Step 4: Deploy
-Deploy your changes. Your new tool will automatically appear on the Tools directory page!
-
 ---
 
-## 📐 Layout Controls
+## License
 
-Each tool defines a `layout` object with three **independent boolean controls**:
-
-```json
-"layout": {
-  "header": true,
-  "sidebar": true,
-  "footer": true
-}
-```
-
-The framework supports all 8 combinations seamlessly:
-
-| Header | Sidebar | Footer | Layout Description |
-| :---: | :---: | :---: | :--- |
-| `true` | `true` | `true` | Full Portfolio Shell (Header, Sidebar, Tool, Footer) |
-| `true` | `true` | `false` | Header + Sidebar (No Footer) |
-| `true` | `false` | `true` | Header + Footer (No Sidebar, Tool uses 100% width) |
-| `true` | `false` | `false` | Header Only |
-| `false` | `true` | `true` | Sidebar + Footer (No Header) |
-| `false` | `true` | `false` | Sidebar Only |
-| `false` | `false` | `true` | Footer Only |
-| `false` | `false` | `false` | Completely Standalone (No Shared Shell) |
-
----
-
-## 🌐 External Backends & Cloudflare Workers
-
-The portfolio framework itself is 100% static and requires no backend server. Individual tools may optionally interact with external APIs or Cloudflare Workers.
-
-For example, the **Website Grading Tool** (`SiteGrade`) utilizes an optional Cloudflare Worker (`/tools/seo-generator/sitegrade-worker/`) to perform server-side HTTP header audits and CORS proxying.
-
----
-
-## 📜 License
-
-Original project materials are licensed under GNU GPL version 3. Third-party components remain under their respective licenses.
+Original project materials are licensed under the **GNU General Public License v3.0**. See [LICENSE](LICENSE) for details. Third-party components remain under their respective licenses.
