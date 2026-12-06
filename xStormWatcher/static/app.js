@@ -682,43 +682,126 @@
     $('urgent-card').classList.add('hidden');
   });
 
-  function useBrowserGps(autoSaveIfEmpty = false) {
-    if (!navigator.geolocation) return showToast('GPS Unavailable', 'Your browser does not expose geolocation.', 2);
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const lat = Number(pos.coords.latitude.toFixed(5));
-        const lon = Number(pos.coords.longitude.toFixed(5));
-        await SE.loadRadarSites();
-        const nr = SE.nearestRadars(lat, lon, 1)[0];
-        if (autoSaveIfEmpty && SE.Store.getLocations().length === 0) {
-          const saved = SE.Store.upsertLocation({ name: 'My Location', lat, lon, shelter_type: 'rv', primary_radar: nr ? nr.id : 'KSGF', is_primary: true });
-          STATE.selectedLocId = saved.id;
-          STATE.radarSite = saved.primary_radar;
-          map.setView([lat, lon], 9, { animate: true });
-          rebuildRadarLayer();
-          refreshAllFeeds();
-          showToast('GPS Locked', `Monitoring your location (${saved.primary_radar} radar).`, 1);
-        } else {
-          $('loc-lat').value = lat;
-          $('loc-lon').value = lon;
-          if (!$('loc-name').value) $('loc-name').value = 'My Location';
-          if (nr) $('loc-radar').value = nr.id;
-          map.setView([lat, lon], 10, { animate: true });
-          showToast('GPS Filled', 'Tap Save Location to start monitoring.', 1);
-        }
+  function getBrowserPos(opts) {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) return reject(new Error('Geolocation unsupported'));
+      navigator.geolocation.getCurrentPosition(resolve, reject, opts);
+    });
+  }
+
+  async function getIpFallbackLocation() {
+    const providers = [
+      async () => {
+        const r = await fetch('https://ipwho.is/', { cache: 'no-store' });
+        if (!r.ok) throw new Error('ipwho.is failed');
+        const d = await r.json();
+        if (!d.success || d.latitude == null || d.longitude == null) throw new Error('invalid');
+        return { lat: Number(d.latitude), lon: Number(d.longitude), label: [d.city, d.region_code || d.region].filter(Boolean).join(', '), source: 'IP' };
       },
-      (err) => showToast('GPS Error', err.message, 2),
-      { enableHighAccuracy: true, timeout: 10000 }
-    );
+      async () => {
+        const r = await fetch('https://ipinfo.io/json', { cache: 'no-store' });
+        if (!r.ok) throw new Error('ipinfo failed');
+        const d = await r.json();
+        if (!d.loc) throw new Error('no loc');
+        const [lat, lon] = d.loc.split(',').map(Number);
+        if (Number.isNaN(lat) || Number.isNaN(lon)) throw new Error('bad loc');
+        return { lat, lon, label: [d.city, d.region].filter(Boolean).join(', '), source: 'IP' };
+      },
+    ];
+    for (const fn of providers) {
+      try { return await fn(); } catch { /* try next provider */ }
+    }
+    return null;
+  }
+
+  /**
+   * Smart multi-stage locator (works out of the box on phones AND desktop PCs):
+   * 1) OS/Browser High-Accuracy Location (GPS on phone, Wi-Fi/OS Location Service on PC)
+   * 2) Browser Standard Network Location (if high-accuracy times out)
+   * 3) IP Geolocation fallback (ipwho.is -> ipinfo.io) if browser location is unavailable/denied
+   */
+  async function smartLocate(autoSaveIfEmpty = false, silent = false) {
+    let found = null;
+
+    // Stage 1: Proper OS/Browser High-Accuracy Location (GPS / Windows Wi-Fi Location)
+    try {
+      const pos = await getBrowserPos({ enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
+      found = {
+        lat: Number(pos.coords.latitude.toFixed(5)),
+        lon: Number(pos.coords.longitude.toFixed(5)),
+        accuracyM: pos.coords.accuracy,
+        label: '',
+        source: pos.coords.accuracy <= 2000 ? 'Precise GPS/Wi-Fi' : 'OS Approximate',
+      };
+    } catch {
+      // Stage 2: Standard Browser Location
+      try {
+        const pos = await getBrowserPos({ enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 });
+        found = {
+          lat: Number(pos.coords.latitude.toFixed(5)),
+          lon: Number(pos.coords.longitude.toFixed(5)),
+          accuracyM: pos.coords.accuracy,
+          label: '',
+          source: 'Browser Network',
+        };
+      } catch {
+        // Stage 3: IP Geolocation Fallback
+        found = await getIpFallbackLocation();
+      }
+    }
+
+    if (!found) {
+      if (!silent) showToast('Location Unavailable', 'Enter your ZIP/city or tap Pick on Map in Locations.', 2);
+      return;
+    }
+
+    await SE.loadRadarSites();
+    const nr = SE.nearestRadars(found.lat, found.lon, 1)[0];
+    let niceName = found.label;
+    if (!niceName) {
+      try {
+        const wx = await SE.fetchLocalWeather(found.lat, found.lon);
+        if (wx && wx.city) niceName = `${wx.city}${wx.state ? ', ' + wx.state : ''}`;
+      } catch { /* ignore */ }
+    }
+    niceName = niceName || 'My Location';
+
+    if (autoSaveIfEmpty && SE.Store.getLocations().length === 0) {
+      const saved = SE.Store.upsertLocation({
+        name: niceName,
+        lat: found.lat,
+        lon: found.lon,
+        shelter_type: 'rv',
+        primary_radar: nr ? nr.id : 'KSGF',
+        is_primary: true,
+      });
+      STATE.selectedLocId = saved.id;
+      STATE.radarSite = saved.primary_radar;
+      STATE.centeredOnce = true;
+      map.setView([found.lat, found.lon], 9, { animate: true });
+      rebuildRadarLayer();
+      refreshAllFeeds();
+      const approxNote = found.source === 'IP' || (found.accuracyM && found.accuracyM > 5000)
+        ? ' (approx — refine via ZIP or Pick on Map if off)'
+        : '';
+      showToast(`${niceName} (${saved.primary_radar})`, `Located via ${found.source}${approxNote}.`, 1);
+    } else {
+      $('loc-lat').value = found.lat;
+      $('loc-lon').value = found.lon;
+      $('loc-name').value = niceName;
+      if (nr) $('loc-radar').value = nr.id;
+      map.setView([found.lat, found.lon], 10, { animate: true });
+      showToast('Location Filled', `${niceName} via ${found.source}. Tap Save Location to update.`, 1);
+    }
   }
 
   $('btn-center').addEventListener('click', () => {
     const loc = SE.Store.getLocations().find((l) => l.id === STATE.selectedLocId);
     if (loc) map.setView([loc.lat, loc.lon], 9, { animate: true });
-    else useBrowserGps(true);
+    else smartLocate(true, false);
   });
 
-  $('btn-gps').addEventListener('click', () => useBrowserGps(false));
+  $('btn-gps').addEventListener('click', () => smartLocate(false, false));
 
   $('btn-sync').addEventListener('click', () => {
     rebuildRadarLayer();
@@ -878,7 +961,12 @@
   // --- Bootstrap ---
   setBasemap('esri_dark');
   rebuildRadarLayer();
-  SE.loadRadarSites().then(() => recomputeAndRender());
+  SE.loadRadarSites().then(() => {
+    recomputeAndRender();
+    if (SE.Store.getLocations().length === 0) {
+      smartLocate(true, true);
+    }
+  });
   refreshAllFeeds();
   setInterval(refreshAllFeeds, 60000);
   setInterval(() => { if (STATE.radarProduct === 'conus_loop') rebuildRadarLayer(); }, 180000);
