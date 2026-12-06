@@ -689,88 +689,42 @@
     });
   }
 
-  async function getIpFallbackLocation() {
-    const providers = [
-      async () => {
-        const r = await fetch('https://ipwho.is/', { cache: 'no-store' });
-        if (!r.ok) throw new Error('ipwho.is failed');
-        const d = await r.json();
-        if (!d.success || d.latitude == null || d.longitude == null) throw new Error('invalid');
-        return { lat: Number(d.latitude), lon: Number(d.longitude), label: [d.city, d.region_code || d.region].filter(Boolean).join(', '), source: 'IP' };
-      },
-      async () => {
-        const r = await fetch('https://ipinfo.io/json', { cache: 'no-store' });
-        if (!r.ok) throw new Error('ipinfo failed');
-        const d = await r.json();
-        if (!d.loc) throw new Error('no loc');
-        const [lat, lon] = d.loc.split(',').map(Number);
-        if (Number.isNaN(lat) || Number.isNaN(lon)) throw new Error('bad loc');
-        return { lat, lon, label: [d.city, d.region].filter(Boolean).join(', '), source: 'IP' };
-      },
-    ];
-    for (const fn of providers) {
-      try { return await fn(); } catch { /* try next provider */ }
-    }
-    return null;
-  }
-
   /**
-   * Smart multi-stage locator (works out of the box on phones AND desktop PCs):
-   * 1) OS/Browser High-Accuracy Location (GPS on phone, Wi-Fi/OS Location Service on PC)
-   * 2) Browser Standard Network Location (if high-accuracy times out)
-   * 3) IP Geolocation fallback (ipwho.is -> ipinfo.io) if browser location is unavailable/denied
+   * Ask the OS / Browser directly via navigator.geolocation (the only sanctioned web API
+   * that queries Windows Location Services / macOS CoreLocation / Android GPS).
+   * Tries high-accuracy first, then standard OS location; never falls back to third-party IP APIs.
    */
   async function smartLocate(autoSaveIfEmpty = false, silent = false) {
-    let found = null;
-
-    // Stage 1: Proper OS/Browser High-Accuracy Location (GPS / Windows Wi-Fi Location)
+    let pos = null;
     try {
-      const pos = await getBrowserPos({ enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
-      found = {
-        lat: Number(pos.coords.latitude.toFixed(5)),
-        lon: Number(pos.coords.longitude.toFixed(5)),
-        accuracyM: pos.coords.accuracy,
-        label: '',
-        source: pos.coords.accuracy <= 2000 ? 'Precise GPS/Wi-Fi' : 'OS Approximate',
-      };
+      pos = await getBrowserPos({ enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
     } catch {
-      // Stage 2: Standard Browser Location
       try {
-        const pos = await getBrowserPos({ enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 });
-        found = {
-          lat: Number(pos.coords.latitude.toFixed(5)),
-          lon: Number(pos.coords.longitude.toFixed(5)),
-          accuracyM: pos.coords.accuracy,
-          label: '',
-          source: 'Browser Network',
-        };
-      } catch {
-        // Stage 3: IP Geolocation Fallback
-        found = await getIpFallbackLocation();
+        pos = await getBrowserPos({ enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
+      } catch (err) {
+        if (!silent) showToast('Location Unavailable', `${err.message}. Use ZIP/city search or Pick on Map in Locations.`, 2);
+        return;
       }
     }
 
-    if (!found) {
-      if (!silent) showToast('Location Unavailable', 'Enter your ZIP/city or tap Pick on Map in Locations.', 2);
-      return;
-    }
+    const lat = Number(pos.coords.latitude.toFixed(5));
+    const lon = Number(pos.coords.longitude.toFixed(5));
+    const accuracyM = pos.coords.accuracy;
 
     await SE.loadRadarSites();
-    const nr = SE.nearestRadars(found.lat, found.lon, 1)[0];
-    let niceName = found.label;
-    if (!niceName) {
-      try {
-        const wx = await SE.fetchLocalWeather(found.lat, found.lon);
-        if (wx && wx.city) niceName = `${wx.city}${wx.state ? ', ' + wx.state : ''}`;
-      } catch { /* ignore */ }
-    }
+    const nr = SE.nearestRadars(lat, lon, 1)[0];
+    let niceName = '';
+    try {
+      const wx = await SE.fetchLocalWeather(lat, lon);
+      if (wx && wx.city) niceName = `${wx.city}${wx.state ? ', ' + wx.state : ''}`;
+    } catch { /* ignore */ }
     niceName = niceName || 'My Location';
 
     if (autoSaveIfEmpty && SE.Store.getLocations().length === 0) {
       const saved = SE.Store.upsertLocation({
         name: niceName,
-        lat: found.lat,
-        lon: found.lon,
+        lat,
+        lon,
         shelter_type: 'rv',
         primary_radar: nr ? nr.id : 'KSGF',
         is_primary: true,
@@ -778,20 +732,18 @@
       STATE.selectedLocId = saved.id;
       STATE.radarSite = saved.primary_radar;
       STATE.centeredOnce = true;
-      map.setView([found.lat, found.lon], 9, { animate: true });
+      map.setView([lat, lon], 9, { animate: true });
       rebuildRadarLayer();
       refreshAllFeeds();
-      const approxNote = found.source === 'IP' || (found.accuracyM && found.accuracyM > 5000)
-        ? ' (approx — refine via ZIP or Pick on Map if off)'
-        : '';
-      showToast(`${niceName} (${saved.primary_radar})`, `Located via ${found.source}${approxNote}.`, 1);
+      const accLabel = accuracyM != null ? ` (±${accuracyM >= 1000 ? (accuracyM / 1000).toFixed(1) + ' km' : Math.round(accuracyM) + ' m'})` : '';
+      showToast(`${niceName} (${saved.primary_radar})`, `Located via browser/OS${accLabel}.`, 1);
     } else {
-      $('loc-lat').value = found.lat;
-      $('loc-lon').value = found.lon;
+      $('loc-lat').value = lat;
+      $('loc-lon').value = lon;
       $('loc-name').value = niceName;
       if (nr) $('loc-radar').value = nr.id;
-      map.setView([found.lat, found.lon], 10, { animate: true });
-      showToast('Location Filled', `${niceName} via ${found.source}. Tap Save Location to update.`, 1);
+      map.setView([lat, lon], 10, { animate: true });
+      showToast('Location Filled', `${niceName}. Tap Save Location to save.`, 1);
     }
   }
 
