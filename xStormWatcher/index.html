@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+  <meta name="theme-color" content="#080c14"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="description" content="Live NOAA/NEXRAD severe weather radar, likely tornado core tracker, and shelter decision engine — 100% client-side, zero API keys."/>
+  <title>xStormWatcher — Live Radar &amp; Tornado Core Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="./static/icon.svg"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <link rel="stylesheet" href="./static/app.css"/>
+</head>
+<body>
+  <div id="app">
+    <!-- Full-Bleed Interactive Radar Map -->
+    <div id="map"></div>
+
+    <!-- Top-Left Compact Floating Status Pill -->
+    <div class="hud-top-left">
+      <button id="status-pill" class="glass status-pill tier-0" title="Open Threat &amp; Shelter Panel">
+        <span class="status-dot" id="status-dot"></span>
+        <div class="status-pill-text">
+          <div class="status-pill-top">
+            <span id="pill-loc">Set Your Location</span>
+            <span class="pill-temp" id="pill-temp"></span>
+          </div>
+          <div class="status-pill-sub" id="pill-sub">Live NOAA / NEXRAD · Tap GPS or Search</div>
+        </div>
+        <span class="pill-badge" id="pill-badge">CLEAR</span>
+      </button>
+
+      <!-- Drill Mode Banner (ONLY visible during simulated drill) -->
+      <div id="drill-pill" class="glass alert-strip drill hidden">
+        <span>🧪 Drill Active (<span id="drill-text"></span>)</span>
+        <button id="btn-exit-drill" class="chip-btn">Exit</button>
+      </div>
+
+      <!-- Slim Degraded Pill (ONLY visible if a weather feed is unreachable) -->
+      <div id="degraded-pill" class="glass alert-strip degraded hidden">
+        <span>⚠ Feed Degraded (<span id="degraded-text"></span>)</span>
+      </div>
+    </div>
+
+    <!-- Urgent Shelter Card (ONLY shown on Tier 2-4) -->
+    <div id="urgent-card" class="glass urgent-card tier-2 hidden">
+      <div class="urgent-head">
+        <span class="urgent-badge" id="urgent-badge">ALERT</span>
+        <span class="urgent-eta" id="urgent-eta"></span>
+        <button id="btn-dismiss-urgent" class="chip-btn" aria-label="Dismiss">✕</button>
+      </div>
+      <div class="urgent-title" id="urgent-title"></div>
+      <div class="urgent-advice" id="urgent-advice"></div>
+    </div>
+
+    <!-- Right-Edge Floating Action Rail -->
+    <div class="hud-right-rail">
+      <button id="btn-layers" class="glass rail-btn" title="Radar &amp; Overlays">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>Layers</span>
+      </button>
+      <button id="btn-panel" class="glass rail-btn" title="Storm Status &amp; Weather">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Status</span>
+        <span id="rail-badge" class="rail-badge hidden">0</span>
+      </button>
+      <button id="btn-center" class="glass rail-btn" title="Center on Location / GPS">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+        <span id="center-lbl">GPS</span>
+      </button>
+    </div>
+
+    <!-- Bottom Floating Radar Playback + Compact Legend Pill -->
+    <div class="hud-bottom">
+      <div class="glass dock-pill">
+        <div id="playback-wrap" class="playback-wrap">
+          <button id="btn-play" class="play-btn" title="Play / Pause Radar Loop">▶</button>
+          <input type="range" id="frame-slider" min="0" max="10" value="10" aria-label="Radar frame"/>
+          <span id="frame-label" class="frame-label">LIVE</span>
+        </div>
+        <div id="single-product-label" class="single-product-label hidden"></div>
+        <div class="dock-sep"></div>
+        <div class="mini-legend">
+          <span id="legend-title" class="leg-lbl">dBZ</span>
+          <div id="legend-bar" class="leg-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Radar & Overlays Sheet -->
+    <div id="layers-sheet" class="glass sheet layers-sheet hidden">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2>Radar &amp; Overlays</h2>
+          <div class="sheet-sub" id="radar-live-meta">Direct Live NOAA / NEXRAD</div>
+        </div>
+        <button class="close-btn" data-close="layers-sheet" aria-label="Close">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="section-lbl">Radar Mode</div>
+        <div class="chip-grid" id="radar-chips">
+          <button class="choice-chip active" data-prod="conus_loop">Reflectivity Loop</button>
+          <button class="choice-chip" data-prod="mrms_cref">MRMS Multi-Radar</button>
+          <button class="choice-chip" data-prod="site_bvel">Velocity (Couplets)</button>
+          <button class="choice-chip" data-prod="site_srv">Storm-Rel Velocity</button>
+          <button class="choice-chip" data-prod="site_bdhc">Debris / Hail</button>
+          <button class="choice-chip" data-prod="site_bref">HD Single-Site</button>
+          <button class="choice-chip" data-prod="mrms_tops">Echo Tops</button>
+          <button class="choice-chip" data-prod="mrms_ptype">Precip Type</button>
+        </div>
+
+        <div id="site-picker-wrap" class="site-picker hidden">
+          <div class="section-lbl">NEXRAD Station</div>
+          <select id="radar-site" class="clean-select"></select>
+        </div>
+
+        <div class="section-lbl">Map Overlays <span class="muted-inline">(tap to toggle)</span></div>
+        <div class="toggle-grid">
+          <button class="ov-pill active" data-ov="warnings">Warnings</button>
+          <button class="ov-pill active" data-ov="tornadoes">Tornado Tracks</button>
+          <button class="ov-pill" data-ov="severeCores">Severe Cores</button>
+          <button class="ov-pill" data-ov="cells">Storm Cells</button>
+          <button class="ov-pill" data-ov="watches">Watches &amp; MDs</button>
+          <button class="ov-pill" data-ov="lsr">Spotter Reports</button>
+          <button class="ov-pill" data-ov="outlookTorn">Tornado Outlook</button>
+          <button class="ov-pill" data-ov="rings">Distance Rings</button>
+          <button class="ov-pill" data-ov="radars">Radar Sites</button>
+        </div>
+
+        <div class="section-lbl">Map Style</div>
+        <div class="chip-grid cols-2" id="basemap-chips">
+          <button class="choice-chip active" data-map="esri_dark">Dark + Roads</button>
+          <button class="choice-chip" data-map="osm_dark">Dark Streets</button>
+          <button class="choice-chip" data-map="esri_sat">Satellite</button>
+          <button class="choice-chip" data-map="osm_light">Light Map</button>
+        </div>
+
+        <div class="slider-row">
+          <span class="section-lbl" style="margin:0">Radar Opacity</span>
+          <input type="range" id="radar-opacity" min="0.2" max="1" step="0.05" value="0.78"/>
+          <span id="opacity-val" class="mono-val">78%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Status / Shelter / Warnings / Weather / Locations Sheet -->
+    <aside id="info-sheet" class="glass sheet info-sheet hidden">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <select id="location-select" class="loc-dropdown" title="Monitored location"></select>
+        <div class="header-btns">
+          <button id="btn-sync" class="icon-mini" title="Refresh live NOAA/NEXRAD feeds">↻</button>
+          <button class="close-btn" data-close="info-sheet" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <nav class="seg-tabs">
+        <button class="seg-tab active" data-tab="threat">Storms</button>
+        <button class="seg-tab" data-tab="alerts">Warnings</button>
+        <button class="seg-tab" data-tab="weather">Weather</button>
+        <button class="seg-tab" data-tab="setup">Locations</button>
+      </nav>
+
+      <div class="sheet-body">
+        <!-- TAB 1: Shelter & Active Threats -->
+        <div class="tab-view active" id="tab-threat">
+          <div id="rv-hero" class="rv-hero tier-0">
+            <div class="rv-hero-top">
+              <span class="rv-badge" id="rv-badge">ALL CLEAR</span>
+              <span class="rv-profile" id="rv-profile">Set Location</span>
+            </div>
+            <div class="rv-hero-title" id="rv-title">No Immediate Threat</div>
+            <div class="rv-hero-advice" id="rv-advice">Tap GPS or search a US ZIP/city in Locations to track approaching storms, CPA, and ETA for your exact spot.</div>
+            <div class="tier-bar">
+              <div class="t-seg" data-t="0">Clear</div>
+              <div class="t-seg" data-t="1">Watch</div>
+              <div class="t-seg" data-t="2">Sturdy</div>
+              <div class="t-seg" data-t="3">Shelter</div>
+              <div class="t-seg" data-t="4">EF3-5</div>
+            </div>
+          </div>
+
+          <div id="reasons-wrap" class="stack hidden"></div>
+
+          <div class="section-row">
+            <span class="section-lbl">Active Tornado &amp; Severe Threats</span>
+            <span class="muted-inline" id="threat-count-lbl">0</span>
+          </div>
+          <div id="threats-list" class="stack"></div>
+
+          <details class="clean-details" id="passing-details">
+            <summary>Filtered / Passing Storms (<span id="filtered-count">0</span>)</summary>
+            <div id="passing-list" class="stack" style="margin-top:8px"></div>
+          </details>
+
+          <details class="clean-details">
+            <summary>Simulated Drill Mode (Test Tracker)</summary>
+            <div class="stack" style="margin-top:8px">
+              <div class="help-text">Preview tornado cores, forecast cones, and shelter tiers safely without live storms.</div>
+              <div class="btn-row">
+                <button class="choice-chip" data-drill="ef1_laundromat" style="flex:1">EF1 Approaching</button>
+                <button class="choice-chip danger-chip" data-drill="ef5_emergency" style="flex:1">EF5 Emergency</button>
+                <button class="choice-chip" data-drill="passing_south" style="flex:1">Passing South</button>
+              </div>
+              <button class="btn-soft full-w" data-drill="clear">Return to Live NOAA Data</button>
+            </div>
+          </details>
+
+          <div class="feed-footer" id="feed-footer">Direct NOAA/IEM Feeds · 100% Client-Side</div>
+        </div>
+
+        <!-- TAB 2: Official NWS Alerts, SPC & Spotter Reports -->
+        <div class="tab-view" id="tab-alerts">
+          <div class="mini-card" id="spc-card"></div>
+
+          <div class="section-row">
+            <span class="section-lbl">Official NWS Warnings</span>
+            <span class="muted-inline" id="nws-count">0</span>
+          </div>
+          <div id="nws-list" class="stack"></div>
+
+          <div class="section-row">
+            <span class="section-lbl">Spotter Reports (6h)</span>
+            <span class="muted-inline" id="lsr-count">0</span>
+          </div>
+          <div id="lsr-list" class="stack"></div>
+        </div>
+
+        <!-- TAB 3: Local Weather & Radar Beam Info -->
+        <div class="tab-view" id="tab-weather">
+          <div class="section-row">
+            <span class="section-lbl">Current Conditions</span>
+            <span class="muted-inline" id="wx-station">—</span>
+          </div>
+          <div id="wx-grid" class="wx-grid"></div>
+
+          <div class="section-lbl">NWS Forecast</div>
+          <div id="wx-forecast" class="stack"></div>
+
+          <div class="section-lbl">Nearest NEXRAD Radars (Beam Height)</div>
+          <div id="radar-list" class="stack"></div>
+        </div>
+
+        <!-- TAB 4: Locations & Coverage -->
+        <div class="tab-view" id="tab-setup">
+          <div class="mini-card">
+            <div class="section-row" style="margin:0">
+              <span class="section-lbl" style="margin:0">Monitored Locations</span>
+              <button id="btn-gps" class="chip-btn">📍 Use GPS</button>
+            </div>
+            <div class="help-text">Saved locally in your browser only — never sent to any private server.</div>
+            <div id="locations-list" class="stack"></div>
+            <div class="search-row">
+              <input type="text" id="geo-query" class="clean-input" placeholder="Search US ZIP or city..."/>
+              <button id="btn-geo-search" class="btn-soft">Find</button>
+            </div>
+            <div id="geo-results" class="stack"></div>
+            <form id="location-form" class="stack">
+              <input type="hidden" id="loc-id"/>
+              <input type="text" id="loc-name" class="clean-input" placeholder="Name (e.g. Home, RV, Work)" required/>
+              <div class="two-col">
+                <input type="number" step="0.0001" id="loc-lat" class="clean-input" placeholder="Lat" required/>
+                <input type="number" step="0.0001" id="loc-lon" class="clean-input" placeholder="Lon" required/>
+              </div>
+              <div class="two-col">
+                <select id="loc-shelter" class="clean-select">
+                  <option value="rv">RV / Mobile Home</option>
+                  <option value="house">House / Site-Built</option>
+                  <option value="sturdy_brick">Brick / Concrete</option>
+                  <option value="underground">Underground Shelter</option>
+                </select>
+                <input type="text" id="loc-radar" class="clean-input" placeholder="Radar (auto)" maxlength="4"/>
+              </div>
+              <label class="clean-chk"><input type="checkbox" id="loc-primary" checked/> Primary location</label>
+              <div class="btn-row">
+                <button type="submit" class="btn-accent">Save Location</button>
+                <button type="button" id="btn-pick-map" class="btn-soft">📌 Pick on Map</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="mini-card">
+            <div class="section-lbl" style="margin:0">Radar Coverage &amp; Filters</div>
+            <form id="settings-form" class="stack">
+              <select id="set-coverage" class="clean-select">
+                <option value="us">Entire United States</option>
+                <option value="regional">Regional Corridor (400 mi)</option>
+              </select>
+              <label class="clean-chk"><input type="checkbox" id="set-quiet-broad" checked/> Filter weak rotation noise</label>
+              <button type="submit" class="btn-soft">Save Coverage</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile sheets -->
+    <div id="backdrop" class="backdrop hidden"></div>
+    <!-- Toasts -->
+    <div id="toasts"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./static/engine.js"></script>
+  <script src="./static/app.js"></script>
+</body>
+</html>
