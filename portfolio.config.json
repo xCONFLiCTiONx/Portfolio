@@ -1,4 +1,4 @@
-﻿{
+{
     "site":  {
                  "name":  "xCONFLiCTiONx",
                  "title":  "xCONFLiCTiONx — Privacy, Security \u0026 Technology",
@@ -258,7 +258,7 @@
                        "id":  "xreponotes",
                        "title":  "xRepoNotes",
                        "youtubeUrl":  "https://youtu.be/Wxa0PBqMDm8",
-                       "description":  "xRepoNotes is a dark-themed Markdown sticky-notes and repository notebook suite for Windows, Android, and xServer that keeps project ideas, checklists, and…",
+                       "description":  "xRepoNotes is a dark-themed Markdown sticky-notes and repository notebook suite for Windows, Android, and Server that keeps project ideas, checklists, and…",
                        "tags":  [
                                     "Windows",
                                     "xSoftware"
