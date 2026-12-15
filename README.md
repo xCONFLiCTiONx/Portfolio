@@ -19,7 +19,7 @@ Fork the repository, edit a single `portfolio.config.json` file, and deploy stra
 
 - **Single-File Centralized Configuration** — Control site metadata, GitHub username, navigation links, social profiles, video showcase entries, and registered tools from `portfolio.config.json`.
 - **Dynamic Shared Shell with 8 Layout Modes** — Reusable header, sidebar profile card, and footer injected across pages, with independent boolean layout controls (`header`, `sidebar`, `footer`) per tool.
-- **Built-In Client-Side Utility Suite** — Ships with browser-based tools including **Local PDF Studio**, **Image Tool**, **SEO Generator**, **Security Audit Studio**, **Privacy Test**, **Tunnel Test Tool**, **Allow Copy-Paste Tester**, **Auto Complete Test Suite**, **Zero Hour** (cybersecurity escape room), and **BlackBox Shell** (CLI diagnostic workbench).
+- **Built-In Client-Side Utility Suite** — Ships with browser-based tools including **Local PDF Studio**, **Image Tool**, **SEO Generator**, **Security Audit Studio**, **Privacy Test**, **Tunnel Test Tool**, **Allow Copy-Paste Tester**, **Auto Complete Test Suite**, **Zero Hour** (cybersecurity escape room), and **BlackBox Shell** (CLI diagnostic workbench), and **PACE.js Progress Bar** (live progress indicator demo and CDN snippet generator).
 - **Live GitHub API Integration & Video Showcase** — Automatically renders your GitHub avatar, bio, and repositories alongside a configurable project video showcase page (`videos/`).
 - **Zero-Build Deployment with Optional Tailwind CLI** — Pure HTML, CSS, and vanilla JavaScript with pre-compiled production CSS (`css/tailwind-output.css`) and portable relative paths for root or subdirectory hosting.
 - **Optional Serverless Worker Extensions** — Keeps the core site 100% static while supporting optional Cloudflare Workers or Pages Functions (such as `functions/api/gpc-status.js` or `sitegrade-worker`) when server-side header audits are needed.
@@ -31,7 +31,7 @@ Fork the repository, edit a single `portfolio.config.json` file, and deploy stra
 | Component | Path | What It Does |
 |---|---|---|
 | **Core Framework & Config** | `portfolio.config.json`, `js/framework.js` | Loads site metadata, builds the shared header/sidebar/footer shell, and powers dynamic navigation and GitHub data. |
-| **Browser Tools Directory** | `tools/*` | Modular client-side utilities (PDF Studio, Image Tool, SEO Generator, Security Audit, Privacy Test, Tunnel Test, Zero Hour, BlackBox Shell, etc.). |
+| **Browser Tools Directory** | `tools/*` | Modular client-side utilities (PDF Studio, Image Tool, SEO Generator, Security Audit, Privacy Test, Tunnel Test, Zero Hour, BlackBox Shell, PACE.js demo, etc.). |
 | **Video Showcase** | `videos/` | Filterable project video gallery driven by `portfolio.config.json` and `videos/videos-data.js`. |
 | **Optional Edge Functions** | `functions/`, `tools/site-grade/sitegrade-worker/` | Optional Cloudflare Pages Functions / Workers for HTTP header and GPC inspection. |
 
