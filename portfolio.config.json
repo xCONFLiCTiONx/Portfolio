@@ -232,22 +232,6 @@
                 "footer": false,
                 "ads": false
             }
-        },
-        {
-            "id": "pace-demo",
-            "name": "PACE.js Progress Bar",
-            "description": "Preview and configure lightweight page-load progress indicators, compare PACE.js themes, and copy the CDN integration snippet for static websites.",
-            "path": "tools/pace-demo/",
-            "icon": "im im-loading",
-            "category": "Developer Utility",
-            "enabled": true,
-            "githubUrl": "https://github.com/xCONFLiCTiONx/Portfolio/tree/main/tools/pace-demo",
-            "layout": {
-                "header": true,
-                "sidebar": false,
-                "footer": true,
-                "ads": false
-            }
         }
     ],
     "ads": {
