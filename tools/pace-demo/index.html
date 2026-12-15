@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PACE.js Progress Bar | xCONFLiCTiONx</title>
+  <meta name="description" content="Preview PACE.js page-load progress indicators, compare themes, and generate a copyable CDN installation snippet.">
+  <meta name="portfolio-tool-id" content="pace-demo">
+  <link rel="canonical" href="https://xconflictionx.cc/tools/pace-demo/">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="icon" id="favicon-js" href="../../assets/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link id="pace-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css">
+  <style>
+    .pace-tool{max-width:1100px;margin:0 auto}
+    .pace-hero,.pace-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:24px;margin-bottom:20px}
+    .pace-hero h2{font-size:2.5rem;color:#f0f6fc;margin:0 0 10px}
+    .pace-hero p,.muted{color:#8b949e;line-height:1.65}
+    .pace-kicker{color:#58a6ff;font-size:1.2rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .pace-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .pace-card h3{font-size:1.8rem;color:#f0f6fc;margin:0 0 12px}
+    .pace-tool label{display:block;color:#c9d1d9;font-weight:600;margin:12px 0 6px}
+    .pace-tool select,.pace-tool input{width:100%;background:#0d1117;color:#f0f6fc;border:1px solid #30363d;border-radius:7px;padding:11px}
+    .pace-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .pace-btn{border:1px solid #30363d;border-radius:7px;background:#21262d;color:#f0f6fc;padding:10px 15px;cursor:pointer;font-weight:600}
+    .pace-btn.primary{background:#238636;border-color:#238636}
+    .pace-btn:hover{filter:brightness(1.15)}
+    .pace-preview{min-height:125px;border:1px dashed #3b4654;border-radius:9px;background:#0d1117;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+    .pace-preview strong{font-size:1.7rem;color:#f0f6fc}
+    .pace-preview span{color:#8b949e;margin-top:6px}
+    .pace-code{position:relative;background:#080b10;border:1px solid #30363d;border-radius:8px;padding:16px;overflow:auto}
+    .pace-code pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#c9d1d9;font:1.25rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .pace-note{border-left:3px solid #d29922;padding:10px 14px;background:rgba(210,153,34,.08);color:#c9d1d9;border-radius:0 6px 6px 0;line-height:1.6}
+    .pace-status{min-height:22px;color:#58a6ff;margin-top:10px}
+    @media(max-width:600px){.pace-hero,.pace-card{padding:17px}.pace-hero h2{font-size:2rem}}
+  </style>
+</head>
+<body id="top" data-tool-id="pace-demo">
+  <main class="container">
+    <section class="main-content pace-tool">
+      <div class="pace-hero">
+        <div class="pace-kicker">Browser utility · PACE.js 1.2.4</div>
+        <h2>Page-load progress, without the guesswork.</h2>
+        <p>Preview PACE.js themes, test a progress indicator, and generate the two-line CDN integration for your own website.</p>
+      </div>
+
+      <div class="pace-grid">
+        <section class="pace-card">
+          <h3>Live demonstration</h3>
+          <p class="muted">Start a simulated page load to see the selected PACE theme. The demonstration runs locally in this page.</p>
+          <div class="pace-preview">
+            <strong>PACE.js</strong>
+            <span>Your page-load indicator appears at the top of the browser window.</span>
+          </div>
+          <div class="pace-actions">
+            <button class="pace-btn primary" id="runDemo" type="button">Run progress demo</button>
+            <button class="pace-btn" id="stopDemo" type="button">Stop</button>
+          </div>
+          <div class="pace-status" id="demoStatus" role="status" aria-live="polite">Ready to preview.</div>
+        </section>
+
+        <section class="pace-card">
+          <h3>Appearance</h3>
+          <label for="themeSelect">Progress-bar theme</label>
+          <select id="themeSelect">
+            <option value="blue/pace-theme-minimal">Blue · Minimal</option>
+            <option value="blue/pace-theme-flash">Blue · Flash</option>
+            <option value="blue/pace-theme-big-counter">Blue · Big Counter</option>
+            <option value="blue/pace-theme-corner-indicator">Blue · Corner Indicator</option>
+            <option value="blue/pace-theme-fill-left">Blue · Fill Left</option>
+            <option value="blue/pace-theme-flat-top">Blue · Flat Top</option>
+          </select>
+          <p class="muted">Changing the theme updates the preview stylesheet immediately. The selected theme is also used in the generated installation snippet.</p>
+        </section>
+      </div>
+
+      <section class="pace-card">
+        <h3>Install on your website</h3>
+        <p class="muted">Add the stylesheet and JavaScript references to the <code>&lt;head&gt;</code> of each page where you want PACE. The library automatically tracks supported page-load activity.</p>
+        <div class="pace-code"><pre id="installCode"></pre></div>
+        <div class="pace-actions">
+          <button class="pace-btn primary" id="copyCode" type="button">Copy installation code</button>
+        </div>
+        <div class="pace-status" id="copyStatus" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="pace-card">
+        <h3>Cloudflare compatibility</h3>
+        <p class="muted">PACE is a client-side JavaScript library, so it can run on static sites hosted by Cloudflare Pages or websites proxied through Cloudflare. The former Cloudflare Apps marketplace installation workflow has been retired; this is a direct website integration, not a Cloudflare dashboard app.</p>
+        <div class="pace-note">PACE displays loading progress based on activity it can observe. It is not a precise measurement of total bytes downloaded, and it cannot guarantee progress for every type of navigation or background task.</div>
+      </section>
+
+      <section class="pace-card">
+        <h3>Project resources</h3>
+        <p><a href="https://github.com/CodeByZach/pace" target="_blank" rel="noopener noreferrer">PACE.js source repository</a></p>
+        <p><a href="https://cdnjs.com/libraries/pace" target="_blank" rel="noopener noreferrer">PACE.js CDN files and available themes</a></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="../../js/framework.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const themeSelect = document.getElementById("themeSelect");
+      const themeLink = document.getElementById("pace-theme");
+      const installCode = document.getElementById("installCode");
+      const demoStatus = document.getElementById("demoStatus");
+      let demoTimer = null;
+
+      function selectedThemeUrl() {
+        return "https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/" +
+          themeSelect.value + ".min.css";
+      }
+
+      function updateSnippet() {
+        themeLink.href = selectedThemeUrl();
+        installCode.textContent =
+          '<link rel="stylesheet" href="' + selectedThemeUrl() + '">' + "\n" +
+          '<script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js"><' + '/script>';
+      }
+
+      themeSelect.addEventListener("change", updateSnippet);
+
+      document.getElementById("runDemo").addEventListener("click", function () {
+        if (demoTimer) window.clearTimeout(demoTimer);
+        if (!window.Pace) {
+          demoStatus.textContent = "PACE.js could not be loaded. Check the CDN connection.";
+          return;
+        }
+        window.Pace.stop();
+        window.Pace.start();
+        demoStatus.textContent = "Progress demonstration running…";
+        demoTimer = window.setTimeout(function () {
+          window.Pace.stop();
+          demoStatus.textContent = "Demo complete.";
+          demoTimer = null;
+        }, 4200);
+      });
+
+      document.getElementById("stopDemo").addEventListener("click", function () {
+        if (demoTimer) window.clearTimeout(demoTimer);
+        demoTimer = null;
+        if (window.Pace) window.Pace.stop();
+        demoStatus.textContent = "Demonstration stopped.";
+      });
+
+      document.getElementById("copyCode").addEventListener("click", async function () {
+        const status = document.getElementById("copyStatus");
+        try {
+          await navigator.clipboard.writeText(installCode.textContent);
+          status.textContent = "Installation code copied.";
+        } catch (error) {
+          status.textContent = "Clipboard access was blocked. Select and copy the code above.";
+        }
+      });
+
+      updateSnippet();
+    })();
+  </script>
+  <script src="../../js/jquery-3.2.1.min.js"></script>
+  <script src="../../js/github-fetch.js?v=25"></script>
+</body>
+</html>
