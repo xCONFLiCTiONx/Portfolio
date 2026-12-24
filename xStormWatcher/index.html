@@ -20,7 +20,7 @@
   <title>xStormWatcher — Live Radar &amp; Tornado Core Tracker</title>
   <link rel="icon" type="image/svg+xml" href="./static/icon.svg"/>
   <link rel="stylesheet" href="./static/leaflet/leaflet.css"/>
-  <link rel="stylesheet" href="./static/app.css"/>
+  <link rel="stylesheet" href="./static/app.css?v=2"/>
 </head>
 <body>
   <div id="app">
@@ -130,6 +130,7 @@
         <div class="toggle-grid">
           <button class="ov-pill active" data-ov="warnings">Warnings</button>
           <button class="ov-pill active" data-ov="tornadoes">Tornado Tracks</button>
+          <button class="ov-pill active" data-ov="temps">Location Outlook</button>
           <button class="ov-pill" data-ov="severeCores">Severe Cores</button>
           <button class="ov-pill" data-ov="cells">Storm Cells</button>
           <button class="ov-pill" data-ov="watches">Watches &amp; MDs</button>
@@ -140,10 +141,9 @@
         </div>
 
         <div class="section-lbl">Map Style</div>
-        <div class="chip-grid cols-2" id="basemap-chips">
-          <button class="choice-chip active" data-map="esri_dark">Dark + Roads</button>
+        <div class="chip-grid cols-3" id="basemap-chips">
+          <button class="choice-chip active" data-map="esri_sat">Satellite</button>
           <button class="choice-chip" data-map="osm_dark">Dark Streets</button>
-          <button class="choice-chip" data-map="esri_sat">Satellite</button>
           <button class="choice-chip" data-map="osm_light">Light Map</button>
         </div>
 
@@ -313,7 +313,7 @@
   </div>
 
   <script src="./static/leaflet/leaflet.js"></script>
-  <script src="./static/engine.js"></script>
-  <script src="./static/app.js"></script>
+  <script src="./static/engine.js?v=2"></script>
+  <script src="./static/app.js?v=2"></script>
 </body>
 </html>

@@ -38,6 +38,7 @@
       spc_mcds: [],
       spc_outlooks: { cat: [], torn: [] },
       local_weather: {},
+      surface_obs: [],
     },
     feeds: {
       nws_alerts: { ok: false, tried: false },
@@ -46,13 +47,14 @@
       spc_watches: { ok: false, tried: false },
       spc_mcds: { ok: false, tried: false },
       spc_outlooks: { ok: false, tried: false },
+      surface_obs: { ok: false, tried: false },
     },
     drillScenario: null,
     drillPayload: null,
     snapshot: null,
     selectedLocId: null,
     selectedCoreId: null,
-    basemap: 'esri_dark',
+    basemap: 'esri_sat',
     radarProduct: 'conus_loop',
     radarSite: 'KSGF',
     radarOpacity: 0.78,
@@ -65,6 +67,7 @@
     overlays: {
       warnings: true,
       tornadoes: true,
+      temps: true,
       severeCores: false,
       cells: false,
       watches: false,
@@ -108,6 +111,7 @@
     severeCores: L.layerGroup(),
     tornadoes: L.layerGroup().addTo(map),
     lsr: L.layerGroup(),
+    temps: L.layerGroup().addTo(map),
     locations: L.layerGroup().addTo(map),
   };
 
@@ -336,6 +340,150 @@
     }
   }
 
+  function tempBandClass(t) {
+    if (t <= 32) return 't-frz';
+    if (t <= 45) return 't-cold';
+    if (t <= 60) return 't-cool';
+    if (t <= 74) return 't-mild';
+    if (t <= 86) return 't-warm';
+    return 't-hot';
+  }
+
+  function distAndDirMi(lat1, lon1, lat2, lon2) {
+    const R = 3958.7613;
+    const toRad = (d) => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    const dist = Math.round(2 * R * Math.asin(Math.sqrt(a)));
+    const y = Math.sin(dLon) * Math.cos(toRad(lat2));
+    const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
+    const brg = ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
+    const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    return { dist, dir: dirs[Math.round(brg / 45) % 8] };
+  }
+
+  function renderTemperatureLayer(data) {
+    layers.temps.clearLayers();
+    if (!data || !STATE.overlays.temps) return;
+
+    const placedPts = [];
+    const zoom = map.getZoom();
+    const minPx = zoom <= 5 ? 108 : (zoom <= 7 ? 94 : 84);
+    const bounds = map.getBounds().pad(0.15);
+
+    const locs = data.locations || [];
+    const homeLoc = locs.find((l) => l.id === STATE.selectedLocId) || locs[0];
+    const homeWx = homeLoc ? (data.local_weather || {})[homeLoc.id] : null;
+    const homeTempF = homeWx && homeWx.current && homeWx.current.temp_f != null ? homeWx.current.temp_f : null;
+
+    function canPlace(lat, lon) {
+      const pt = map.latLngToContainerPoint([lat, lon]);
+      for (const p of placedPts) {
+        if (Math.hypot(pt.x - p.x, pt.y - p.y) < minPx) return false;
+      }
+      placedPts.push(pt);
+      return true;
+    }
+
+    function fmtSnowPill(depthIn, expIn) {
+      const hasDepth = depthIn != null && depthIn >= 0.1;
+      const hasExp = expIn != null && expIn >= 0.1;
+      if (!hasDepth && !hasExp) return '';
+      const parts = [];
+      if (hasDepth) parts.push(`${depthIn}"`);
+      if (hasExp) parts.push(`+${expIn}"`);
+      return `<span class="tp-snow">❄${parts.join(' ')}</span>`;
+    }
+
+    function fmtSnowPopup(isSnowing, depthIn, expIn) {
+      const lines = [];
+      if (isSnowing) lines.push('<br/><span style="color:#38bdf8">❄ <b>Currently Snowing</b></span>');
+      if (depthIn != null) lines.push(`<br/>Snow Depth Now: <b>${depthIn > 0 ? depthIn + ' in' : '0 in'}</b>`);
+      if (expIn != null) lines.push(`<br/>Expected Snow (48h): <b>${expIn > 0 ? expIn + ' in' : '0 in'}</b>`);
+      return lines.join('');
+    }
+
+    locs.forEach((loc) => {
+      const lwx = (data.local_weather || {})[loc.id];
+      const cur = lwx && lwx.current;
+      let tempF = cur && cur.temp_f != null ? cur.temp_f : null;
+      let dewF = cur && cur.dewpoint_f != null ? cur.dewpoint_f : null;
+      let wxTxt = cur && cur.text ? cur.text : '';
+      let windTxt = cur && cur.wind_mph != null ? `${cur.wind_mph} mph ${cur.wind_dir_compass || ''}` : '';
+      let nearestSt = null;
+      if (data.surface_obs && data.surface_obs.length) {
+        let bestD = 50;
+        data.surface_obs.forEach((s) => {
+          const dd = distAndDirMi(loc.lat, loc.lon, s.lat, s.lon).dist;
+          if (dd < bestD) { bestD = dd; nearestSt = s; }
+        });
+      }
+      if (tempF == null && nearestSt) {
+        tempF = nearestSt.temp_f;
+        dewF = nearestSt.dewpoint_f;
+        wxTxt = nearestSt.wx || '';
+        windTxt = nearestSt.wind_mph != null ? `${nearestSt.wind_mph} mph ${nearestSt.wind_dir_compass || ''}` : '';
+      }
+      if (tempF == null) return;
+      const pt = map.latLngToContainerPoint([loc.lat, loc.lon]);
+      placedPts.push(pt);
+      const shortName = loc.name.replace(/\s*\(.*?\)\s*/g, '').trim() || loc.name;
+      const isSnowing = /snow|blizzard/i.test(wxTxt) || Boolean(nearestSt && nearestSt.is_snowing);
+      const isWin = isSnowing || /sleet|freezing|ice/i.test(wxTxt);
+      const depthIn = nearestSt ? nearestSt.snow_depth_in : null;
+      const expIn = nearestSt ? nearestSt.snow_expected_in : null;
+      const snowTag = fmtSnowPill(depthIn, expIn);
+      const html = `<div class="temp-pill home ${tempBandClass(tempF)}${isSnowing ? ' is-snowing' : ''}"><span class="tp-val">${Math.round(tempF)}°${isWin ? '❄' : ''}</span><span class="tp-city">${esc(shortName)}</span>${snowTag}</div>`;
+      L.marker([loc.lat, loc.lon], {
+        zIndexOffset: 920,
+        icon: L.divIcon({ className: '', html, iconSize: [0, 0], iconAnchor: [0, 26] }),
+      }).bindPopup(
+        `<strong>${esc(loc.name)}</strong><br/>` +
+        `Temp: <b>${tempF}°F</b>` + (dewF != null ? ` · Dewpoint: <b>${dewF}°F</b>` : '') +
+        (windTxt ? `<br/>Wind: ${esc(windTxt)}` : '') +
+        (wxTxt ? `<br/>Conditions: ${esc(wxTxt)}` : '') +
+        fmtSnowPopup(isSnowing, depthIn, expIn)
+      ).addTo(layers.temps);
+    });
+
+    const candidates = (data.surface_obs || [])
+      .filter((s) => bounds.contains([s.lat, s.lon]))
+      .sort((a, b) => {
+        if (a.priority !== b.priority) return a.priority - b.priority;
+        if (!homeLoc) return 0;
+        return distAndDirMi(homeLoc.lat, homeLoc.lon, a.lat, a.lon).dist - distAndDirMi(homeLoc.lat, homeLoc.lon, b.lat, b.lon).dist;
+      });
+
+    candidates.forEach((s) => {
+      if (!canPlace(s.lat, s.lon)) return;
+      const isSnowing = Boolean(s.is_snowing);
+      const badge = s.is_thunder ? '⚡' : ((isSnowing || s.is_wintry) ? '❄' : '');
+      const showCity = zoom >= 5;
+      const snowTag = fmtSnowPill(s.snow_depth_in, s.snow_expected_in);
+      const html = `<div class="temp-pill ${tempBandClass(s.temp_f)}${isSnowing ? ' is-snowing' : ''}"><span class="tp-val">${Math.round(s.temp_f)}°${badge}</span>${showCity ? `<span class="tp-city">${esc(s.city)}</span>` : ''}${snowTag}</div>`;
+      let relLine = '';
+      if (homeLoc) {
+        const rel = distAndDirMi(homeLoc.lat, homeLoc.lon, s.lat, s.lon);
+        const delta = homeTempF != null ? Math.round(s.temp_f - homeTempF) : null;
+        const deltaStr = delta != null ? ` · <b>${delta >= 0 ? '+' : ''}${delta}°F</b> vs Home` : '';
+        relLine = `<br/>${rel.dist} mi ${rel.dir} of Home${deltaStr}`;
+      }
+      const popup =
+        `<strong>${esc(s.city)}${s.state ? ', ' + esc(s.state) : ''}</strong> <span style="color:#94a3b8">(${esc(s.id)})</span><br/>` +
+        `Temp: <b>${s.temp_f}°F</b>` + (s.dewpoint_f != null ? ` · Dewpoint: <b>${s.dewpoint_f}°F</b>` : '') +
+        (s.wind_mph != null ? `<br/>Wind: ${s.wind_mph}${s.gust_mph ? 'G' + s.gust_mph : ''} mph ${esc(s.wind_dir_compass)}` : '') +
+        (s.wx ? `<br/>Weather: <b>${esc(s.wx)}</b>` : '') +
+        fmtSnowPopup(isSnowing, s.snow_depth_in, s.snow_expected_in) +
+        relLine;
+
+      L.marker([s.lat, s.lon], {
+        zIndexOffset: 760,
+        icon: L.divIcon({ className: '', html, iconSize: [0, 0], iconAnchor: [0, 0] }),
+      }).bindPopup(popup).addTo(layers.temps);
+    });
+  }
+
   function renderMapOverlays(data) {
     if (!data) return;
 
@@ -416,6 +564,7 @@
         .bindPopup(`<strong>${esc(r.id)} — ${esc(r.name)}</strong><br/><button onclick="window._switchRadar('${esc(r.id)}')" style="margin-top:6px;padding:5px 9px;background:#38bdf8;color:#000;border:none;border-radius:7px;font-weight:800;cursor:pointer">View Velocity Here</button>`).addTo(layers.radars);
     });
 
+    renderTemperatureLayer(data);
     syncOverlayVisibility();
   }
 
@@ -447,6 +596,7 @@
       spc_outlooks: STATE.raw.spc_outlooks,
       lsr_reports: lsrs,
       local_weather: STATE.raw.local_weather,
+      surface_obs: STATE.raw.surface_obs,
       nearest_radars: SE.nearestRadars(centerLat, centerLon, 6),
       regional_radars: SE.REGIONAL_RADARS,
       updated_at: new Date().toISOString(),
@@ -635,6 +785,7 @@
       run('spc_watches', () => SE.fetchSpcWatches(), (r) => { STATE.raw.spc_watches = r; }),
       run('spc_mcds', () => SE.fetchSpcMcds(), (r) => { STATE.raw.spc_mcds = r; }),
       run('spc_outlooks', () => SE.fetchSpcOutlooks(), (r) => { STATE.raw.spc_outlooks = r; }),
+      run('surface_obs', () => SE.fetchSurfaceObservations(), (r) => { STATE.raw.surface_obs = r; }, true),
     ]);
 
     for (const loc of locs.slice(0, 3)) {
@@ -910,8 +1061,13 @@
   document.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', () => setDrill(b.dataset.drill)));
   $('btn-exit-drill').addEventListener('click', () => setDrill('clear'));
 
+  // Re-declutter Location Outlook pills when panning/zooming
+  map.on('moveend zoomend', () => {
+    if (STATE.snapshot && STATE.overlays.temps) renderTemperatureLayer(STATE.snapshot);
+  });
+
   // --- Bootstrap ---
-  setBasemap('esri_dark');
+  setBasemap('esri_sat');
   rebuildRadarLayer();
   SE.loadRadarSites().then(() => {
     recomputeAndRender();

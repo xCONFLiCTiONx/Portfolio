@@ -429,3 +429,60 @@ html, body, #app {
   .mini-legend .leg-bar { width: 46px; }
   .urgent-card { width: calc(100vw - 74px); }
 }
+
+/* Location Outlook map pills (temperature + snowing + snow depth + expected snow) */
+.temp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(10, 15, 28, 0.84);
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+.temp-pill.home {
+  border-width: 2px;
+  background: rgba(8, 20, 36, 0.92);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+.temp-pill .tp-city {
+  font-size: 10px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+.temp-pill.t-frz { border-color: #38bdf8; }
+.temp-pill.t-frz .tp-val { color: #7dd3fc; }
+.temp-pill.t-cold { border-color: #60a5fa; }
+.temp-pill.t-cold .tp-val { color: #93c5fd; }
+.temp-pill.t-cool { border-color: #34d399; }
+.temp-pill.t-cool .tp-val { color: #6ee7b7; }
+.temp-pill.t-mild { border-color: #a3e635; }
+.temp-pill.t-mild .tp-val { color: #d9f99d; }
+.temp-pill.t-warm { border-color: #fbbf24; }
+.temp-pill.t-warm .tp-val { color: #fde68a; }
+.temp-pill.t-hot { border-color: #f97316; }
+.temp-pill.t-hot .tp-val { color: #fdba74; }
+.temp-pill .tp-snow {
+  font-size: 9px;
+  font-weight: 700;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 99px;
+  padding: 0 4px;
+  margin-left: 2px;
+  white-space: nowrap;
+}
+.temp-pill.is-snowing {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 4px 12px rgba(0, 0, 0, 0.45);
+}

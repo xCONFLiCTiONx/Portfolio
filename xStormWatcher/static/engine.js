@@ -916,10 +916,124 @@
     },
   };
 
+  // --- Client-Side Location Outlook (Open-Meteo batch: temp, dewpoint, wind, snowing, snow depth & 48h forecast) ---
+  const SURFACE_STATIONS = [
+    { id: 'KDFW', city: 'Dallas', state: 'TX', priority: 1, lat: 32.8998, lon: -97.0403 },
+    { id: 'KIAH', city: 'Houston', state: 'TX', priority: 1, lat: 29.9902, lon: -95.3368 },
+    { id: 'KELP', city: 'El Paso', state: 'TX', priority: 1, lat: 31.8072, lon: -106.3776 },
+    { id: 'KOKC', city: 'Oklahoma City', state: 'OK', priority: 1, lat: 35.3931, lon: -97.6007 },
+    { id: 'KMCI', city: 'Kansas City', state: 'MO', priority: 1, lat: 39.2976, lon: -94.7139 },
+    { id: 'KSTL', city: 'St. Louis', state: 'MO', priority: 1, lat: 38.7487, lon: -90.3700 },
+    { id: 'KMEM', city: 'Memphis', state: 'TN', priority: 1, lat: 35.0424, lon: -89.9767 },
+    { id: 'KMSY', city: 'New Orleans', state: 'LA', priority: 1, lat: 29.9934, lon: -90.2580 },
+    { id: 'KATL', city: 'Atlanta', state: 'GA', priority: 1, lat: 33.6407, lon: -84.4277 },
+    { id: 'KMIA', city: 'Miami', state: 'FL', priority: 1, lat: 25.7959, lon: -80.2870 },
+    { id: 'KCLT', city: 'Charlotte', state: 'NC', priority: 1, lat: 35.2140, lon: -80.9431 },
+    { id: 'KDCA', city: 'Washington', state: 'DC', priority: 1, lat: 38.8512, lon: -77.0402 },
+    { id: 'KJFK', city: 'New York', state: 'NY', priority: 1, lat: 40.6413, lon: -73.7781 },
+    { id: 'KBOS', city: 'Boston', state: 'MA', priority: 1, lat: 42.3656, lon: -71.0096 },
+    { id: 'KORD', city: 'Chicago', state: 'IL', priority: 1, lat: 41.9742, lon: -87.9073 },
+    { id: 'KDTW', city: 'Detroit', state: 'MI', priority: 1, lat: 42.2162, lon: -83.3554 },
+    { id: 'KMSP', city: 'Minneapolis', state: 'MN', priority: 1, lat: 44.8848, lon: -93.2223 },
+    { id: 'KOMA', city: 'Omaha', state: 'NE', priority: 1, lat: 41.3032, lon: -95.8941 },
+    { id: 'KFAR', city: 'Fargo', state: 'ND', priority: 1, lat: 46.9207, lon: -96.8158 },
+    { id: 'KDEN', city: 'Denver', state: 'CO', priority: 1, lat: 39.8561, lon: -104.6737 },
+    { id: 'KBIL', city: 'Billings', state: 'MT', priority: 1, lat: 45.8077, lon: -108.5429 },
+    { id: 'KABQ', city: 'Albuquerque', state: 'NM', priority: 1, lat: 35.0402, lon: -106.6092 },
+    { id: 'KPHX', city: 'Phoenix', state: 'AZ', priority: 1, lat: 33.4342, lon: -112.0116 },
+    { id: 'KSLC', city: 'Salt Lake City', state: 'UT', priority: 1, lat: 40.7899, lon: -111.9791 },
+    { id: 'KLAX', city: 'Los Angeles', state: 'CA', priority: 1, lat: 33.9416, lon: -118.4085 },
+    { id: 'KSFO', city: 'San Francisco', state: 'CA', priority: 1, lat: 37.6213, lon: -122.3790 },
+    { id: 'KSEA', city: 'Seattle', state: 'WA', priority: 1, lat: 47.4502, lon: -122.3088 },
+    { id: 'KBOI', city: 'Boise', state: 'ID', priority: 1, lat: 43.5644, lon: -116.2228 },
+    { id: 'KBPK', city: 'Mountain Home', state: 'AR', priority: 2, lat: 36.3689, lon: -92.4704 },
+    { id: 'KHRO', city: 'Harrison', state: 'AR', priority: 2, lat: 36.2615, lon: -93.1547 },
+    { id: 'KFYV', city: 'Fayetteville', state: 'AR', priority: 2, lat: 36.0051, lon: -94.1701 },
+    { id: 'KFSM', city: 'Fort Smith', state: 'AR', priority: 2, lat: 35.3366, lon: -94.3674 },
+    { id: 'KLIT', city: 'Little Rock', state: 'AR', priority: 2, lat: 34.7294, lon: -92.2243 },
+    { id: 'KJBR', city: 'Jonesboro', state: 'AR', priority: 2, lat: 35.8317, lon: -90.6464 },
+    { id: 'KSGF', city: 'Springfield', state: 'MO', priority: 2, lat: 37.2457, lon: -93.3886 },
+    { id: 'KJLN', city: 'Joplin', state: 'MO', priority: 2, lat: 37.1518, lon: -94.4983 },
+    { id: 'KCOU', city: 'Columbia', state: 'MO', priority: 2, lat: 38.8181, lon: -92.2196 },
+    { id: 'KTUL', city: 'Tulsa', state: 'OK', priority: 2, lat: 36.1984, lon: -95.8881 },
+    { id: 'KICT', city: 'Wichita', state: 'KS', priority: 2, lat: 37.6499, lon: -97.4331 },
+    { id: 'KAMA', city: 'Amarillo', state: 'TX', priority: 2, lat: 35.2194, lon: -101.7059 },
+    { id: 'KSHV', city: 'Shreveport', state: 'LA', priority: 2, lat: 32.4466, lon: -93.8256 },
+    { id: 'KJAN', city: 'Jackson', state: 'MS', priority: 2, lat: 32.3112, lon: -90.0759 },
+    { id: 'KBHM', city: 'Birmingham', state: 'AL', priority: 2, lat: 33.5629, lon: -86.7535 },
+    { id: 'KBNA', city: 'Nashville', state: 'TN', priority: 2, lat: 36.1245, lon: -86.6782 },
+    { id: 'KSDF', city: 'Louisville', state: 'KY', priority: 2, lat: 38.1741, lon: -85.7365 },
+    { id: 'KIND', city: 'Indianapolis', state: 'IN', priority: 2, lat: 39.7173, lon: -86.2944 },
+    { id: 'KDSM', city: 'Des Moines', state: 'IA', priority: 2, lat: 41.5340, lon: -93.6631 },
+    { id: 'KBUF', city: 'Buffalo', state: 'NY', priority: 2, lat: 42.9405, lon: -78.7322 },
+  ];
+
+  function decodeWmoCode(code) {
+    const c = Number(code);
+    if (c >= 95) return { wx: 'T-Storm', is_wintry: false, is_thunder: true, is_snowing: false };
+    if ([71, 73, 75, 77, 85, 86].includes(c)) return { wx: 'Snow', is_wintry: true, is_thunder: false, is_snowing: true };
+    if ([56, 57, 66, 67].includes(c)) return { wx: 'Freezing Rain', is_wintry: true, is_thunder: false, is_snowing: false };
+    if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(c)) return { wx: 'Rain', is_wintry: false, is_thunder: false, is_snowing: false };
+    if ([45, 48].includes(c)) return { wx: 'Fog', is_wintry: false, is_thunder: false, is_snowing: false };
+    return { wx: '', is_wintry: false, is_thunder: false, is_snowing: false };
+  }
+
+  let _surfCache = [];
+  let _surfCacheTs = 0;
+
+  async function fetchSurfaceObservations() {
+    const now = Date.now();
+    if (_surfCache.length && (now - _surfCacheTs) < 600000) return _surfCache;
+    const lats = SURFACE_STATIONS.map((s) => s.lat.toFixed(4)).join(',');
+    const lons = SURFACE_STATIONS.map((s) => s.lon.toFixed(4)).join(',');
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,dew_point_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,snow_depth,snowfall&daily=snowfall_sum&forecast_days=2&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto`;
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(`Open-Meteo HTTP ${resp.status}`);
+    const data = await resp.json();
+    const items = Array.isArray(data) ? data : (data ? [data] : []);
+    const obs = [];
+    for (let i = 0; i < Math.min(SURFACE_STATIONS.length, items.length); i++) {
+      const st = SURFACE_STATIONS[i];
+      const cur = (items[i] && items[i].current) || {};
+      const daily = (items[i] && items[i].daily) || {};
+      if (cur.temperature_2m == null) continue;
+      const wmo = decodeWmoCode(cur.weather_code);
+      const depthIn = cur.snow_depth != null ? Math.round(Number(cur.snow_depth) * 39.3701 * 10) / 10 : 0;
+      const dailyCm = (daily.snowfall_sum || []).slice(0, 2).reduce((a, b) => a + (Number(b) || 0), 0);
+      const expIn = Math.round((dailyCm / 2.54) * 10) / 10;
+      const isSnowing = wmo.is_snowing || (cur.snowfall != null && Number(cur.snowfall) > 0);
+      const wdir = cur.wind_direction_10m != null ? Number(cur.wind_direction_10m) : null;
+      obs.push({
+        id: st.id,
+        city: st.city,
+        state: st.state,
+        priority: st.priority,
+        lat: st.lat,
+        lon: st.lon,
+        temp_f: Math.round(Number(cur.temperature_2m) * 10) / 10,
+        dewpoint_f: cur.dew_point_2m != null ? Math.round(Number(cur.dew_point_2m) * 10) / 10 : null,
+        wind_mph: cur.wind_speed_10m != null ? Math.round(Number(cur.wind_speed_10m) * 10) / 10 : null,
+        gust_mph: cur.wind_gusts_10m != null ? Math.round(Number(cur.wind_gusts_10m) * 10) / 10 : null,
+        wind_dir_compass: wdir != null ? degToCompass(wdir) : '—',
+        wx: wmo.wx,
+        is_wintry: wmo.is_wintry || isSnowing,
+        is_thunder: wmo.is_thunder,
+        is_snowing: isSnowing,
+        snow_depth_in: depthIn,
+        snow_expected_in: expIn,
+      });
+    }
+    if (obs.length) {
+      _surfCache = obs;
+      _surfCacheTs = now;
+    }
+    return obs;
+  }
+
   window.StormEngine = {
     REGIONAL_RADARS, SHELTER_PROFILES, TIER_META,
     loadRadarSites, nearestRadars,
-    fetchNwsAlerts, fetchNexradCells, fetchLsrReports, fetchSpcWatches, fetchSpcMcds, fetchSpcOutlooks, fetchLocalWeather, searchGeocode,
+    fetchNwsAlerts, fetchNexradCells, fetchLsrReports, fetchSpcWatches, fetchSpcMcds, fetchSpcOutlooks, fetchLocalWeather, fetchSurfaceObservations, searchGeocode,
     fuseStormTracks, evaluateLocation, buildDrill, Store,
   };
 })();
