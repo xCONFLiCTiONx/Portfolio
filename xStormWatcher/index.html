@@ -176,17 +176,17 @@
       <div class="sheet-body">
         <!-- TAB 1: Shelter & Active Threats -->
         <div class="tab-view active" id="tab-threat">
-          <div id="rv-hero" class="rv-hero tier-0">
-            <div class="rv-hero-top">
-              <span class="rv-badge" id="rv-badge">ALL CLEAR</span>
-              <span class="rv-profile" id="rv-profile">Set Location</span>
+          <div id="status-hero" class="status-hero tier-0">
+            <div class="status-hero-top">
+              <span class="status-badge" id="status-badge">ALL CLEAR</span>
+              <span class="status-profile" id="status-profile">Set Location</span>
             </div>
-            <div class="rv-hero-title" id="rv-title">No Immediate Threat</div>
-            <div class="rv-hero-advice" id="rv-advice">Tap GPS or search a US ZIP/city in Locations to track approaching storms, CPA, and ETA for your exact spot.</div>
+            <div class="status-hero-title" id="status-title">No Immediate Threat</div>
+            <div class="status-hero-advice" id="status-advice">Tap GPS or search a US ZIP/city in Locations to track approaching storms, CPA, and ETA for your exact spot.</div>
             <div class="tier-bar">
               <div class="t-seg" data-t="0">Clear</div>
               <div class="t-seg" data-t="1">Watch</div>
-              <div class="t-seg" data-t="2">Sturdy</div>
+              <div class="t-seg" data-t="2">Indoors</div>
               <div class="t-seg" data-t="3">Shelter</div>
               <div class="t-seg" data-t="4">EF3-5</div>
             </div>
@@ -210,7 +210,7 @@
             <div class="stack" style="margin-top:8px">
               <div class="help-text">Preview tornado cores, forecast cones, and shelter tiers safely without live storms.</div>
               <div class="btn-row">
-                <button class="choice-chip" data-drill="ef1_laundromat" style="flex:1">EF1 Approaching</button>
+                <button class="choice-chip" data-drill="ef1_approaching" style="flex:1">EF1 Approaching</button>
                 <button class="choice-chip danger-chip" data-drill="ef5_emergency" style="flex:1">EF5 Emergency</button>
                 <button class="choice-chip" data-drill="passing_south" style="flex:1">Passing South</button>
               </div>
@@ -269,14 +269,13 @@
             <div id="geo-results" class="stack"></div>
             <form id="location-form" class="stack">
               <input type="hidden" id="loc-id"/>
-              <input type="text" id="loc-name" class="clean-input" placeholder="Name (e.g. Home, RV, Work)" required/>
+              <input type="text" id="loc-name" class="clean-input" placeholder="Name (e.g. Home, Work, Cabin)" required/>
               <div class="two-col">
                 <input type="number" step="0.0001" id="loc-lat" class="clean-input" placeholder="Lat" required/>
                 <input type="number" step="0.0001" id="loc-lon" class="clean-input" placeholder="Lon" required/>
               </div>
               <div class="two-col">
                 <select id="loc-shelter" class="clean-select">
-                  <option value="rv">RV / Mobile Home</option>
                   <option value="house">House / Site-Built</option>
                   <option value="sturdy_brick">Brick / Concrete</option>
                   <option value="underground">Underground Shelter</option>

@@ -88,7 +88,7 @@ html, body, #app {
 .alert-strip.drill { background: rgba(76, 29, 149, 0.88); border-color: rgba(167, 139, 250, 0.5); color: #ede9fe; }
 .alert-strip.degraded { background: rgba(127, 29, 29, 0.92); border-color: rgba(248, 113, 113, 0.6); color: #fecaca; }
 
-/* Urgent RV Card (ONLY shown on Tier 2-4!) */
+/* Urgent Alert Card (ONLY shown on Tier 2-4!) */
 .urgent-card {
   position: fixed;
   top: calc(max(12px, env(safe-area-inset-top)) + 64px);
@@ -269,22 +269,22 @@ html, body, #app {
 .slider-row input { flex: 1; accent-color: var(--accent); }
 .mono-val { font-family: var(--mono); font-size: 11.5px; color: var(--muted); min-width: 34px; text-align: right; }
 
-/* RV Hero Card */
-.rv-hero {
+/* Status Hero Card */
+.status-hero {
   border-radius: 16px; padding: 14px; border: 1px solid var(--border);
   background: rgba(255,255,255,0.04); display: flex; flex-direction: column; gap: 7px;
 }
-.rv-hero.tier-0 { background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(15,23,42,0.5)); border-color: rgba(16,185,129,0.3); }
-.rv-hero.tier-1 { background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(15,23,42,0.5)); border-color: rgba(56,189,248,0.35); }
-.rv-hero.tier-2 { background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(15,23,42,0.5)); border-color: rgba(245,158,11,0.5); }
-.rv-hero.tier-3 { background: linear-gradient(135deg, rgba(239,68,68,0.28), rgba(30,10,18,0.65)); border-color: rgba(239,68,68,0.65); }
-.rv-hero.tier-4 { background: linear-gradient(135deg, rgba(255,0,204,0.3), rgba(59,7,100,0.75)); border-color: #ff00cc; }
+.status-hero.tier-0 { background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(15,23,42,0.5)); border-color: rgba(16,185,129,0.3); }
+.status-hero.tier-1 { background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(15,23,42,0.5)); border-color: rgba(56,189,248,0.35); }
+.status-hero.tier-2 { background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(15,23,42,0.5)); border-color: rgba(245,158,11,0.5); }
+.status-hero.tier-3 { background: linear-gradient(135deg, rgba(239,68,68,0.28), rgba(30,10,18,0.65)); border-color: rgba(239,68,68,0.65); }
+.status-hero.tier-4 { background: linear-gradient(135deg, rgba(255,0,204,0.3), rgba(59,7,100,0.75)); border-color: #ff00cc; }
 
-.rv-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.rv-badge { font-size: 10px; font-weight: 900; padding: 3px 9px; border-radius: 99px; letter-spacing: 0.5px; background: rgba(255,255,255,0.14); }
-.rv-profile { font-size: 11px; color: var(--muted); font-weight: 600; }
-.rv-hero-title { font-size: 15px; font-weight: 800; color: #fff; }
-.rv-hero-advice { font-size: 12.5px; line-height: 1.45; color: #e2e8f0; }
+.status-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.status-badge { font-size: 10px; font-weight: 900; padding: 3px 9px; border-radius: 99px; letter-spacing: 0.5px; background: rgba(255,255,255,0.14); }
+.status-profile { font-size: 11px; color: var(--muted); font-weight: 600; }
+.status-hero-title { font-size: 15px; font-weight: 800; color: #fff; }
+.status-hero-advice { font-size: 12.5px; line-height: 1.45; color: #e2e8f0; }
 
 .tier-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 4px; }
 .t-seg {
@@ -366,7 +366,7 @@ html, body, #app {
 }
 
 /* Clean Map Markers */
-.rv-marker {
+.loc-marker {
   width: 22px; height: 22px; border-radius: 50%;
   background: #10b981; border: 3px solid #fff;
   box-shadow: 0 0 0 5px rgba(16,185,129,0.28), 0 4px 12px rgba(0,0,0,0.6);

@@ -27,7 +27,6 @@
   ];
 
   const SHELTER_PROFILES = {
-    rv: { label: 'RV / Mobile Home', wind_threshold_mph: 58 },
     house: { label: 'Standard Site-Built House', wind_threshold_mph: 75 },
     sturdy_brick: { label: 'Reinforced Brick / Concrete', wind_threshold_mph: 85 },
     underground: { label: 'Underground Shelter / Safe Room', wind_threshold_mph: 150 },
@@ -36,7 +35,7 @@
   const TIER_META = {
     0: { name: 'ALL CLEAR', badge: 'ALL CLEAR', color: '#10b981', bg: '#064e3b' },
     1: { name: 'MONITOR / HEADS UP', badge: 'HEADS UP', color: '#38bdf8', bg: '#0c4a6e' },
-    2: { name: 'LEAVE RV -> STURDY BUILDING', badge: 'PREPARE / MOVE', color: '#f59e0b', bg: '#78350f' },
+    2: { name: 'MOVE INDOORS / PREPARE', badge: 'PREPARE', color: '#f59e0b', bg: '#78350f' },
     3: { name: 'TAKE SHELTER NOW', badge: 'SHELTER NOW', color: '#ef4444', bg: '#7f1d1d' },
     4: { name: 'VIOLENT TORNADO — UPGRADE SHELTER', badge: 'EXTREME / EF3-EF5 RISK', color: '#f43f5e', bg: '#4c0519' },
   };
@@ -715,18 +714,15 @@
   }
 
   function shelterAdvice(tier, shelterType, etaMin, isWindOnly) {
-    const isRv = shelterType === 'rv';
     const etaStr = etaMin && etaMin > 0 ? ` (~${Math.round(etaMin)} min ETA)` : '';
     if (tier === 0) return 'No immediate severe storm threat to this location. Normal activity.';
-    if (tier === 1) return isRv ? 'Stay weather-aware. Keep keys/shoes ready and monitor live tracks. No need to leave yet.' : 'Monitor incoming weather and active watches.';
+    if (tier === 1) return 'Monitor incoming weather and active watches. Stay weather-aware.';
     if (tier === 2) {
-      if (isRv) return isWindOnly
-        ? `RV WIND/HAIL HAZARD${etaStr}: Straight-line winds 60+ mph or large hail can damage an RV. Move inside a sturdy site-built building before arrival.`
-        : `LEAVE RV FOR STURDY BUILDING${etaStr}: Approaching rotation/EF0-EF1 threat. Move to a sturdy site-built interior room away from windows.`;
-      return `Severe storm approaching${etaStr}. Move indoors away from windows and monitor for intensification.`;
+      return isWindOnly
+        ? `SEVERE WIND/HAIL HAZARD${etaStr}: Damaging winds or large hail approaching. Move indoors away from windows.`
+        : `Severe storm approaching${etaStr}. Move indoors away from windows and monitor for intensification.`;
     }
     if (tier === 3) {
-      if (isRv) return `LEAVE RV IMMEDIATELY${etaStr}: Do NOT ride this out in an RV. Get inside a sturdy site-built building or storm shelter NOW.`;
       return `TAKE SHELTER NOW${etaStr}: Move to the lowest interior room away from windows and protect your head/neck.`;
     }
     if (shelterType === 'underground') return 'EXTREME TORNADO THREAT: Get into your underground shelter / FEMA safe room immediately.';
@@ -735,7 +731,8 @@
   }
 
   function evaluateLocation(loc, alerts, cores, cells, watches, mcds, outlooks, lsrs) {
-    const lat = Number(loc.lat), lon = Number(loc.lon), st = loc.shelter_type || 'rv';
+    const lat = Number(loc.lat), lon = Number(loc.lon);
+    const st = SHELTER_PROFILES[loc.shelter_type] ? loc.shelter_type : 'house';
     let tier = 0, isWindOnly = true, primaryEta = null, suppressed = 0;
     const reasons = [], threats = [], passing = [], insideWarnings = [], activeWatches = [];
 
@@ -771,10 +768,10 @@
         reasons.unshift(`INSIDE TORNADO WARNING (${al.tornado_detection || 'RADAR INDICATED'})`);
       } else if (al.category === 'severe_warning' && !passed) {
         const w = al.max_wind_mph || 60;
-        tier = Math.max(tier, w >= 80 ? (st === 'rv' ? 3 : 2) : (st === 'rv' ? 2 : 1));
+        tier = Math.max(tier, w >= 80 ? 2 : 1);
         reasons.push(`INSIDE Severe T-Storm Warning (${w} mph gusts)`);
       } else if (al.category === 'flash_flood_warning') {
-        tier = Math.max(tier, st === 'rv' ? 2 : 1);
+        tier = Math.max(tier, 1);
         reasons.push('INSIDE Flash Flood Warning');
       } else {
         tier = Math.max(tier, 1);
@@ -800,13 +797,13 @@
       if (core.intensity.severity_rank >= 4) {
         isWindOnly = false;
         if (direct && (cpa.eta_min == null || cpa.eta_min <= 65)) { ct = 4; entry.verdict = `DIRECT VIOLENT TRACK — CPA ${cpa.cpa_mi} mi in ~${Math.round(cpa.eta_min || 0)}m`; reasons.unshift(`${core.intensity.short}: ${cpa.distance_mi} mi ${cpa.bearing_from_target_compass} -> ETA ~${Math.round(cpa.eta_min || 0)}m`); }
-        else { ct = st === 'rv' ? 2 : 1; entry.verdict = `NEARBY VIOLENT CORE — CPA ${cpa.cpa_mi} mi ${cpa.passing_side}`; }
+        else { ct = 1; entry.verdict = `NEARBY VIOLENT CORE — CPA ${cpa.cpa_mi} mi ${cpa.passing_side}`; }
       } else if (core.intensity.severity_rank === 3) {
         if (core.kind !== 'severe_core') isWindOnly = false;
         if (direct && (cpa.eta_min == null || cpa.eta_min <= 22)) { ct = 3; entry.verdict = `DIRECT TRACK — SHELTER NOW (ETA ~${Math.round(cpa.eta_min || 0)}m)`; }
         else if (direct && cpa.eta_min != null && cpa.eta_min <= 45) { ct = 2; entry.verdict = `APPROACHING — PREPARE/MOVE (ETA ~${Math.round(cpa.eta_min)}m)`; }
       } else if (core.intensity.severity_rank === 2) {
-        if (direct && (cpa.eta_min == null || cpa.eta_min <= 30)) { ct = st === 'rv' ? 2 : 1; entry.verdict = `APPROACHING SEVERE CORE (ETA ~${Math.round(cpa.eta_min || 0)}m)`; }
+        if (direct && (cpa.eta_min == null || cpa.eta_min <= 30)) { ct = 1; entry.verdict = `APPROACHING SEVERE CORE (ETA ~${Math.round(cpa.eta_min || 0)}m)`; }
       } else { suppressed++; passing.push(entry); continue; }
       if (ct >= 2 && cpa.eta_min != null) primaryEta = primaryEta == null ? cpa.eta_min : Math.min(primaryEta, cpa.eta_min);
       tier = Math.max(tier, ct);
@@ -841,7 +838,7 @@
       const p4 = destinationPoint(tip[0], tip[1], (bTo - 90 + 360) % 360, wMi);
       return { type: 'Polygon', coordinates: [[[p1[1], p1[0]], [p2[1], p2[0]], [p3[1], p3[0]], [p4[1], p4[0]], [p1[1], p1[0]]]] };
     };
-    if (scenario === 'ef1_laundromat') {
+    if (scenario === 'ef1_approaching') {
       const [slat, slon] = destinationPoint(clat, clon, 240, 14);
       return {
         alerts: [{ id: 'drill-ef1', event: 'Tornado Warning', category: 'tornado_warning', headline: '[DRILL] Tornado Warning Approaching', area_desc: 'Simulated Drill Area', tornado_detection: 'RADAR INDICATED', tornado_damage_threat: null, max_wind_mph: 70, max_hail_in: 1, is_emergency: false, is_pds: false, is_confirmed_tornado: false, motion: { lat: slat, lon: slon, to_deg: 60, speed_mph: 38, age_min: 1 }, centroid: { lat: slat, lon: slon }, geometry: polyAround(slat, slon, 60, 26, 6), is_severe_priority: true }],
@@ -871,7 +868,13 @@
 
   const Store = {
     getLocations() {
-      try { return JSON.parse(localStorage.getItem(LS_LOCS) || '[]'); } catch { return []; }
+      try {
+        const list = JSON.parse(localStorage.getItem(LS_LOCS) || '[]');
+        return list.map((l) => ({
+          ...l,
+          shelter_type: SHELTER_PROFILES[l.shelter_type] ? l.shelter_type : 'house',
+        }));
+      } catch { return []; }
     },
     saveLocations(locs) {
       localStorage.setItem(LS_LOCS, JSON.stringify(locs));
@@ -885,7 +888,7 @@
         name: String(loc.name || 'My Location').trim().slice(0, 80),
         lat: Number(loc.lat),
         lon: Number(loc.lon),
-        shelter_type: loc.shelter_type || 'rv',
+        shelter_type: SHELTER_PROFILES[loc.shelter_type] ? loc.shelter_type : 'house',
         primary_radar: (loc.primary_radar || (nearestRadars(Number(loc.lat), Number(loc.lon), 1)[0]?.id) || 'KSGF').toUpperCase().slice(0, 4),
         is_primary: makePrimary,
         enabled: true,

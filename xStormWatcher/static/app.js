@@ -491,7 +491,7 @@
     layers.rings.clearLayers();
     (data.locations || []).forEach((loc) => {
       const isSel = loc.id === STATE.selectedLocId;
-      const icon = L.divIcon({ className: '', html: `<div class="rv-marker" style="background:${isSel ? '#10b981' : '#38bdf8'}"></div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
+      const icon = L.divIcon({ className: '', html: `<div class="loc-marker" style="background:${isSel ? '#10b981' : '#38bdf8'}"></div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
       L.marker([loc.lat, loc.lon], { icon, zIndexOffset: 900 })
         .bindPopup(`<strong>${esc(loc.name)}</strong><br/>Shelter: ${esc(loc.shelter_type.toUpperCase())} · Radar: ${esc(loc.primary_radar)}`)
         .addTo(layers.locations);
@@ -626,7 +626,7 @@
 
     $('center-lbl').textContent = locs.length ? 'Pin' : 'GPS';
     $('location-select').innerHTML = locs.length
-      ? locs.map((l) => `<option value="${esc(l.id)}" ${l.id === STATE.selectedLocId ? 'selected' : ''}>${l.shelter_type === 'rv' ? '🚐 ' : '🏠 '}${esc(l.name)}</option>`).join('')
+      ? locs.map((l) => `<option value="${esc(l.id)}" ${l.id === STATE.selectedLocId ? 'selected' : ''}>📍 ${esc(l.name)}</option>`).join('')
       : '<option value="">No saved location — Add in Locations</option>';
 
     const radars = [...(data.nearest_radars || [])];
@@ -672,11 +672,11 @@
       $('rail-badge').textContent = String(threatCount);
       $('rail-badge').classList.toggle('hidden', threatCount === 0);
 
-      $('rv-hero').className = `rv-hero tier-${ass.tier}`;
-      $('rv-badge').textContent = ass.badge;
-      $('rv-profile').textContent = ass.shelter_label;
-      $('rv-title').textContent = ass.status_label;
-      $('rv-advice').textContent = ass.shelter_advice;
+      $('status-hero').className = `status-hero tier-${ass.tier}`;
+      $('status-badge').textContent = ass.badge;
+      $('status-profile').textContent = ass.shelter_label;
+      $('status-title').textContent = ass.status_label;
+      $('status-advice').textContent = ass.shelter_advice;
       document.querySelectorAll('.t-seg').forEach((el) => {
         const t = Number(el.dataset.t);
         el.className = `t-seg ${t === ass.tier ? `on-${t}` : ''}`;
@@ -876,7 +876,7 @@
         name: niceName,
         lat,
         lon,
-        shelter_type: 'rv',
+        shelter_type: 'house',
         primary_radar: nr ? nr.id : 'KSGF',
         is_primary: true,
       });
