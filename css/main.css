@@ -1,6 +1,6 @@
 /* ===================================================================
  * xCONFLiCTiONx Sovereign Developer Portfolio
- * Carbon-Amber Obsidian Redesign
+ * Deep Dark Blue Redesign
  * =================================================================== */
 
 @import url("iconic/css/iconmonstr-iconic-font.min.css");
@@ -21,17 +21,17 @@
  * ------------------------------------------------------------------- */
 :root {
     color-scheme: dark;
-    --bg-base: #090b10;
+    --bg-base: #181818;
     --bg-surface: rgba(16, 20, 29, 0.78);
     --bg-surface-solid: #111620;
     --bg-elevated: rgba(23, 29, 42, 0.92);
     --border-subtle: rgba(255, 255, 255, 0.08);
     --border-strong: rgba(255, 255, 255, 0.14);
-    --border-hover: rgba(243, 128, 32, 0.48);
-    --accent: #f38020;
-    --accent-bright: #ff9c47;
-    --accent-soft: rgba(243, 128, 32, 0.14);
-    --accent-glow: rgba(243, 128, 32, 0.25);
+    --border-hover: rgba(0, 120, 212, 0.48);
+    --accent: #0078D4;
+    --accent-bright: #3898FF;
+    --accent-soft: rgba(0, 120, 212, 0.14);
+    --accent-glow: rgba(0, 120, 212, 0.25);
     --cyan: #38bdf8;
     --emerald: #22c55e;
     --text-primary: #f4f7fb;
@@ -65,7 +65,7 @@ ul {
 body {
     background-color: var(--bg-base);
     background-image:
-        radial-gradient(ellipse 75% 45% at 12% -8%, rgba(243, 128, 32, 0.13), transparent 62%),
+        radial-gradient(ellipse 75% 45% at 12% -8%, rgba(0, 120, 212, 0.13), transparent 62%),
         radial-gradient(ellipse 65% 40% at 88% 0%, rgba(56, 189, 248, 0.09), transparent 58%),
         radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 28px 28px;
@@ -87,7 +87,7 @@ a {
 }
 
 a:hover {
-    color: #ffb877;
+    color: #66BCFF;
     text-decoration: none;
 }
 
@@ -187,8 +187,8 @@ header.site-header {
     border-radius: 50%;
     background: var(--bg-surface-solid);
     overflow: hidden;
-    border: 1.5px solid rgba(243, 128, 32, 0.55);
-    box-shadow: 0 0 18px rgba(243, 128, 32, 0.22);
+    border: 1.5px solid rgba(0, 120, 212, 0.55);
+    box-shadow: 0 0 18px rgba(0, 120, 212, 0.22);
     flex-shrink: 0;
 }
 
@@ -250,7 +250,7 @@ header.site-header {
 .nav-links a.active {
     color: #ffffff;
     background: var(--accent-soft);
-    border-color: rgba(243, 128, 32, 0.42);
+    border-color: rgba(0, 120, 212, 0.42);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
@@ -278,8 +278,8 @@ header.site-header {
     width: 156px;
     height: 156px;
     border-radius: 50%;
-    border: 2px solid rgba(243, 128, 32, 0.55);
-    box-shadow: 0 0 0 5px rgba(243, 128, 32, 0.1), 0 16px 36px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(0, 120, 212, 0.55);
+    box-shadow: 0 0 0 5px rgba(0, 120, 212, 0.1), 0 16px 36px rgba(0, 0, 0, 0.5);
     margin: 0 auto 1.8rem;
     background: var(--bg-surface-solid);
     overflow: hidden;
@@ -288,7 +288,7 @@ header.site-header {
 
 .profile-avatar:hover {
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 0 0 6px rgba(243, 128, 32, 0.18), 0 20px 42px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 6px rgba(0, 120, 212, 0.18), 0 20px 42px rgba(0, 0, 0, 0.6);
 }
 
 .profile-avatar img {
@@ -312,7 +312,7 @@ header.site-header {
     font-size: 1.3rem;
     color: var(--accent-bright);
     background: var(--accent-soft);
-    border: 1px solid rgba(243, 128, 32, 0.26);
+    border: 1px solid rgba(0, 120, 212, 0.26);
     border-radius: 999px;
     padding: 0.25rem 1.1rem;
     margin: 0 auto 1.8rem;
@@ -389,7 +389,7 @@ header.site-header {
 .home-hero {
     position: relative;
     background:
-        radial-gradient(circle at 92% 18%, rgba(243, 128, 32, 0.18), transparent 46%),
+        radial-gradient(circle at 92% 18%, rgba(0, 120, 212, 0.18), transparent 46%),
         radial-gradient(circle at 10% 100%, rgba(56, 189, 248, 0.1), transparent 48%),
         var(--bg-surface);
     border: 1px solid var(--border-strong);
@@ -411,7 +411,7 @@ header.site-header {
     text-transform: uppercase;
     color: var(--accent-bright);
     background: var(--accent-soft);
-    border: 1px solid rgba(243, 128, 32, 0.32);
+    border: 1px solid rgba(0, 120, 212, 0.32);
     border-radius: 999px;
     padding: 0.4rem 1.2rem;
     margin-bottom: 1.4rem;
@@ -467,16 +467,16 @@ header.site-header {
 }
 
 .hero-btn-primary {
-    background: linear-gradient(135deg, #f38020, #ff9b42);
+    background: linear-gradient(135deg, #0078D4, #2B95EB);
     border-color: transparent;
-    color: #0b0d10;
-    box-shadow: 0 8px 24px rgba(243, 128, 32, 0.28);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 120, 212, 0.28);
 }
 
 .hero-btn-primary:hover {
-    background: linear-gradient(135deg, #ff8f2e, #ffaa5c);
-    color: #0b0d10;
-    box-shadow: 0 12px 28px rgba(243, 128, 32, 0.38);
+    background: linear-gradient(135deg, #1084DD, #5CB3FF);
+    color: #ffffff;
+    box-shadow: 0 12px 28px rgba(0, 120, 212, 0.38);
 }
 
 /* Featured Transmissions Strip on Home Page */
@@ -609,7 +609,7 @@ header.site-header {
 
 .repo-search-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(243, 128, 32, 0.16);
+    box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.16);
 }
 
 /* Repository Bento Card Grid
@@ -671,9 +671,9 @@ header.site-header {
 }
 
 .repo-code-btn {
-    background: rgba(243, 128, 32, 0.14);
+    background: rgba(0, 120, 212, 0.14);
     color: var(--accent-bright);
-    border: 1px solid rgba(243, 128, 32, 0.35);
+    border: 1px solid rgba(0, 120, 212, 0.35);
     border-radius: 8px;
     padding: 0.55rem 1.15rem;
     font-size: 1.28rem;
@@ -754,7 +754,7 @@ header.site-header {
 
 .clone-box__url-container {
     display: flex;
-    background: #090b10;
+    background: #181818;
     border: 1px solid var(--border-strong);
     border-radius: 8px;
     padding: 0.4rem 0.8rem;
