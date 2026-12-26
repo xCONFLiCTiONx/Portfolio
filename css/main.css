@@ -269,8 +269,6 @@ header.site-header {
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     box-shadow: var(--shadow-card);
-    position: sticky;
-    top: 8.6rem;
 }
 
 .profile-avatar {
@@ -902,7 +900,6 @@ footer.site-footer {
     }
 
     .sidebar {
-        position: static;
         text-align: center;
         display: flex;
         flex-direction: column;
