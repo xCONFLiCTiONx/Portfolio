@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- PACE.js site-wide page-load progress -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css">
-    <!-- PACE.js orange progress bar override -->
+    <!-- PACE.js accent blue progress bar override -->
     <style>
-      .pace .pace-progress { background: #ff8c00 !important; }
-      .pace .pace-progress-inner { box-shadow: 0 0 10px #ff8c00, 0 0 5px #ff8c00 !important; }
-      .pace .pace-activity { border-top-color: #ff8c00 !important; border-left-color: #ff8c00 !important; }
+      .pace .pace-progress { background: #0078D4 !important; }
+      .pace .pace-progress-inner { box-shadow: 0 0 10px #0078D4, 0 0 5px #0078D4 !important; }
+      .pace .pace-activity { border-top-color: #0078D4 !important; border-left-color: #0078D4 !important; }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js"></script>
     <meta name="description" id="meta-description-js" content="Developer web utilities for privacy, security, and document management. 100% local and browser-based.">
@@ -215,7 +215,7 @@
 
                 const iconHtml = hasIconImage
                     ? `<img src="${window.PortfolioFramework.toRelativeUrl(tool.iconImage)}" width="48" height="48" alt="${tool.name} Logo" style="border-radius: 8px;">`
-                    : `<i class="${tool.icon || 'im im-wrench'} tool-card-icon" style="color: #f78166; margin-bottom: 0;"></i>`;
+                    : `<i class="${tool.icon || 'im im-wrench'} tool-card-icon" style="color: #3898FF; margin-bottom: 0;"></i>`;
 
                 const githubRepoHtml = tool.githubUrl
                     ? `<a href="${tool.githubUrl}" target="_blank" class="github-repo-badge" title="View Source Code on GitHub">
