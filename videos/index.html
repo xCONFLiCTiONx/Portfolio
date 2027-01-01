@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- PACE.js site-wide page-load progress -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css">
-    <!-- PACE.js accent blue progress bar override -->
+    <!-- PACE.js accent gray progress bar override -->
     <style>
-      .pace .pace-progress { background: #0078D4 !important; }
-      .pace .pace-progress-inner { box-shadow: 0 0 10px #0078D4, 0 0 5px #0078D4 !important; }
-      .pace .pace-activity { border-top-color: #0078D4 !important; border-left-color: #0078D4 !important; }
+      .pace .pace-progress { background: #BBBCBF !important; }
+      .pace .pace-progress-inner { box-shadow: 0 0 10px #9A9EA4, 0 0 5px #BBBCBF !important; }
+      .pace .pace-activity { border-top-color: #BBBCBF !important; border-left-color: #BBBCBF !important; }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js"></script>
     <meta name="description" id="meta-description-js" content="Project video showcases, architecture walkthroughs, and software demonstrations by xCONFLiCTiONx.">
     <link rel="canonical" href="https://xconflictionx.cc/videos/" />
-    <meta name="theme-color" content="#0b0d10">
+    <meta name="theme-color" content="#141518">
     <link rel="manifest" href="../site.webmanifest">
     <link rel="stylesheet" href="../css/main.css">
     <link rel="icon" id="favicon-js" href="../assets/favicon.ico" type="image/x-icon">
@@ -95,8 +95,8 @@
         }
         .video-card:hover {
             transform: translateY(-3px);
-            border-color: rgba(0, 120, 212, 0.55);
-            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+            border-color: rgba(187, 188, 191, 0.52);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
         }
         .video-thumb-wrap {
             position: relative;
@@ -123,21 +123,22 @@
             width: 62px;
             height: 62px;
             border-radius: 50%;
-            background: rgba(11, 13, 16, 0.82);
-            border: 2px solid #0078D4;
-            color: #ffffff;
+            background: rgba(18, 19, 22, 0.84);
+            border: 2px solid #9A9EA4;
+            color: #f4f5f7;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 22px;
             padding-left: 4px;
-            box-shadow: 0 0 28px rgba(0, 120, 212, 0.35);
-            transition: transform 0.18s ease, background 0.18s ease;
+            box-shadow: 0 0 28px rgba(187, 188, 191, 0.22);
+            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
         }
         .video-card:hover .play-badge {
             transform: translate(-50%, -50%) scale(1.08);
-            background: #0078D4;
-            color: #0b0d10;
+            background: #BBBCBF;
+            border-color: #D4D6DA;
+            color: #121214;
         }
         .video-card-body {
             padding: 18px;
@@ -170,9 +171,9 @@
             font-weight: 600;
             padding: 3px 9px;
             border-radius: 999px;
-            background: rgba(0, 120, 212, 0.12);
-            border: 1px solid rgba(0, 120, 212, 0.3);
-            color: #f8b26a;
+            background: rgba(154, 158, 164, 0.14);
+            border: 1px solid rgba(187, 188, 191, 0.32);
+            color: #D4D6DA;
         }
 
         /* Modal Player */
@@ -182,7 +183,7 @@
             width: min(860px, calc(100dvw - 40px), calc((100dvh - 190px) * 16 / 9));
             max-width: calc(100dvw - 40px);
             max-height: calc(100dvh - 32px);
-            background: #10141c;
+            background: #141518;
             color: #f8fafc;
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 16px;
@@ -238,7 +239,7 @@
             flex-shrink: 0;
         }
         .video-modal-close:hover {
-            border-color: #0078D4;
+            border-color: #BBBCBF;
             color: #ffffff;
         }
         .video-modal-frame {
@@ -293,8 +294,8 @@
             cursor: pointer;
         }
         .modal-btn:hover {
-            border-color: #0078D4;
-            color: #0078D4;
+            border-color: #BBBCBF;
+            color: #D4D6DA;
         }
         .modal-btn-yt {
             border-color: rgba(255, 68, 68, 0.4);
@@ -323,6 +324,7 @@
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html"><i class="im im-home"></i> Overview</a></li>
+                <li><a href="../games/"><i class="im im-gamepad"></i> Games</a></li>
                 <li><a href="./" class="active"><i class="im im-video"></i> Videos</a></li>
                 <li><a href="../tools/"><i class="im im-tools"></i> Web Tools</a></li>
                 <li><a href="../privacy/"><i class="im im-shield"></i> Privacy</a></li>

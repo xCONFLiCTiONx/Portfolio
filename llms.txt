@@ -7,6 +7,7 @@ Website: https://xconflictionx.cc
 ## Pages
 
 - [/](https://xconflictionx.cc/)
+- [/games](https://xconflictionx.cc/games)
 - [/videos](https://xconflictionx.cc/videos)
 - [/contact](https://xconflictionx.cc/contact)
 - [/privacy](https://xconflictionx.cc/privacy)

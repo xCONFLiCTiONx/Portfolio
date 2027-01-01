@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- PACE.js site-wide page-load progress -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css">
-    <!-- PACE.js accent blue progress bar override -->
+    <!-- PACE.js accent gray progress bar override -->
     <style>
-      .pace .pace-progress { background: #0078D4 !important; }
-      .pace .pace-progress-inner { box-shadow: 0 0 10px #0078D4, 0 0 5px #0078D4 !important; }
-      .pace .pace-activity { border-top-color: #0078D4 !important; border-left-color: #0078D4 !important; }
+      .pace .pace-progress { background: #BBBCBF !important; }
+      .pace .pace-progress-inner { box-shadow: 0 0 10px #9A9EA4, 0 0 5px #BBBCBF !important; }
+      .pace .pace-activity { border-top-color: #BBBCBF !important; border-left-color: #BBBCBF !important; }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js"></script>
     <meta name="description" id="meta-description-js" content="Developer web utilities for privacy, security, and document management. 100% local and browser-based.">
     <link rel="canonical" href="https://xconflictionx.cc/tools/" />
-    <meta name="theme-color" content="#0b0d10">
+    <meta name="theme-color" content="#141518">
     <link rel="manifest" href="../site.webmanifest">
     <link rel="stylesheet" href="../css/main.css">
     <link rel="icon" id="favicon-js" href="../assets/favicon.ico" type="image/x-icon">
@@ -70,9 +70,9 @@
         }
 
         .tool-card {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 8px;
+            background: rgba(20, 21, 24, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
             padding: 2.4rem;
             display: flex;
             flex-direction: column;
@@ -81,9 +81,9 @@
         }
 
         .tool-card:hover {
-            border-color: #58a6ff;
+            border-color: rgba(187, 188, 191, 0.5);
             transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
         }
 
         .tool-card-icon {
@@ -108,14 +108,14 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-top: 1px solid #21262d;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
             padding-top: 1.6rem;
         }
 
         .tool-tag {
-            background: rgba(88, 166, 255, 0.1);
-            color: #58a6ff;
-            border: 1px solid rgba(88, 166, 255, 0.3);
+            background: rgba(154, 158, 164, 0.14);
+            color: #D4D6DA;
+            border: 1px solid rgba(187, 188, 191, 0.3);
             border-radius: 12px;
             padding: 0.2rem 0.8rem;
             font-size: 1.2rem;
@@ -123,27 +123,28 @@
         }
 
         .launch-btn {
-            background: #238636;
-            color: #ffffff;
-            border: 1px solid rgba(240, 246, 252, 0.1);
-            border-radius: 6px;
+            background: linear-gradient(135deg, #BBBCBF, #8E9299);
+            color: #121214;
+            border: 1px solid transparent;
+            border-radius: 8px;
             padding: 0.6rem 1.4rem;
             font-size: 1.3rem;
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
-            transition: background-color 0.2s;
+            transition: background 0.2s, transform 0.2s;
         }
 
         .launch-btn:hover {
-            background-color: #2ea043;
+            background: linear-gradient(135deg, #D4D6DA, #A8ACB2);
+            color: #121214;
             text-decoration: none;
         }
 
         .github-repo-badge {
-            color: #8b949e;
+            color: #a4a8ae;
             font-size: 1.3rem;
             text-decoration: none;
             display: inline-flex;
@@ -151,15 +152,15 @@
             gap: 0.5rem;
             padding: 0.3rem 0.8rem;
             border-radius: 6px;
-            background: rgba(110, 118, 129, 0.1);
-            border: 1px solid rgba(110, 118, 129, 0.2);
+            background: rgba(154, 158, 164, 0.1);
+            border: 1px solid rgba(154, 158, 164, 0.22);
             transition: color 0.2s, background-color 0.2s, border-color 0.2s;
         }
 
         .github-repo-badge:hover {
-            color: #58a6ff;
-            background: rgba(88, 166, 255, 0.1);
-            border-color: rgba(88, 166, 255, 0.3);
+            color: #D4D6DA;
+            background: rgba(187, 188, 191, 0.14);
+            border-color: rgba(187, 188, 191, 0.38);
             text-decoration: none;
         }
     </style>
@@ -215,7 +216,7 @@
 
                 const iconHtml = hasIconImage
                     ? `<img src="${window.PortfolioFramework.toRelativeUrl(tool.iconImage)}" width="48" height="48" alt="${tool.name} Logo" style="border-radius: 8px;">`
-                    : `<i class="${tool.icon || 'im im-wrench'} tool-card-icon" style="color: #3898FF; margin-bottom: 0;"></i>`;
+                    : `<i class="${tool.icon || 'im im-wrench'} tool-card-icon" style="color: #BBBCBF; margin-bottom: 0;"></i>`;
 
                 const githubRepoHtml = tool.githubUrl
                     ? `<a href="${tool.githubUrl}" target="_blank" class="github-repo-badge" title="View Source Code on GitHub">

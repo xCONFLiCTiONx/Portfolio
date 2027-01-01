@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- PACE.js site-wide page-load progress -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css">
-    <!-- PACE.js accent blue progress bar override -->
+    <!-- PACE.js accent gray progress bar override -->
     <style>
-      .pace .pace-progress { background: #0078D4 !important; }
-      .pace .pace-progress-inner { box-shadow: 0 0 10px #0078D4, 0 0 5px #0078D4 !important; }
-      .pace .pace-activity { border-top-color: #0078D4 !important; border-left-color: #0078D4 !important; }
+      .pace .pace-progress { background: #BBBCBF !important; }
+      .pace .pace-progress-inner { box-shadow: 0 0 10px #9A9EA4, 0 0 5px #BBBCBF !important; }
+      .pace .pace-activity { border-top-color: #BBBCBF !important; border-left-color: #BBBCBF !important; }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js"></script>
     <meta name="description" id="meta-description-js" content="Get in touch with the developer, submit project feedback, or report issues on GitHub.">
     <link rel="canonical" href="https://xconflictionx.cc/contact/" />
-    <meta name="theme-color" content="#0b0d10">
+    <meta name="theme-color" content="#141518">
     <link rel="manifest" href="../site.webmanifest">
     <link rel="stylesheet" href="../css/main.css">
     <link rel="icon" id="favicon-js" href="../assets/favicon.ico" type="image/x-icon">
@@ -64,9 +64,9 @@
     <style>
         .contact-methods { margin-top: 3rem; }
         .contact-method {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 6px;
+            background: rgba(20, 21, 24, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
             padding: 2rem;
             margin-bottom: 2rem;
             display: flex;
@@ -74,10 +74,10 @@
             gap: 2rem;
             transition: border-color 0.2s;
         }
-        .contact-method:not(div):hover { border-color: #58a6ff; }
-        .contact-method i { font-size: 3rem; color: #58a6ff; }
+        .contact-method:not(div):hover { border-color: #BBBCBF; }
+        .contact-method i { font-size: 3rem; color: #BBBCBF; }
         .contact-method div h4 { margin-bottom: 0.5rem; font-size: 1.8rem; }
-        .contact-method div p { color: #8b949e; font-size: 1.4rem; }
+        .contact-method div p { color: #a4a8ae; font-size: 1.4rem; }
 
         .repo-issue-selector {
             width: 100%;
@@ -85,34 +85,34 @@
             display: none; /* Hidden until GitHub button is clicked or data loaded */
         }
         .repo-select {
-            background: #0d1117;
-            color: #c9d1d9;
-            border: 1px solid #30363d;
+            background: #121214;
+            color: #f4f5f7;
+            border: 1px solid rgba(255, 255, 255, 0.14);
             padding: 0.8rem 1.2rem;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 1.4rem;
             width: 100%;
             margin-bottom: 1rem;
             cursor: pointer;
         }
         .repo-go-btn {
-            background-color: #238636;
-            color: #ffffff;
-            border: 1px solid rgba(240, 246, 252, 0.1);
-            border-radius: 6px;
+            background: linear-gradient(135deg, #BBBCBF, #8E9299);
+            color: #121214;
+            border: 1px solid transparent;
+            border-radius: 8px;
             padding: 0.8rem 1.6rem;
             font-size: 1.4rem;
-            font-weight: 500;
+            font-weight: 700;
             cursor: pointer;
             width: 100%;
-            transition: background-color 0.2s;
+            transition: background 0.2s;
         }
-        .repo-go-btn:hover { background-color: #2ea043; }
+        .repo-go-btn:hover { background: linear-gradient(135deg, #D4D6DA, #A8ACB2); }
         .repo-go-btn:disabled {
-            background-color: #21262d;
-            color: #8b949e;
+            background: #222328;
+            color: #8e9299;
             cursor: not-allowed;
-            border-color: #30363d;
+            border-color: rgba(255, 255, 255, 0.1);
         }
     </style>
 </head>
@@ -131,6 +131,7 @@
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html"><i class="im im-home"></i> Overview</a></li>
+                <li><a href="../games/"><i class="im im-gamepad"></i> Games</a></li>
                 <li><a href="../videos/"><i class="im im-video"></i> Videos</a></li>
                 <li><a href="../tools/"><i class="im im-tools"></i> Web Tools</a></li>
                 <li><a href="../privacy/"><i class="im im-shield"></i> Privacy</a></li>
@@ -171,10 +172,10 @@
                                 <option value="" disabled selected>Loading repositories...</option>
                             </select>
                             <button id="go-to-issues-btn" class="repo-go-btn" disabled>
-                                Issues <i class="im im-external-link" style="font-size: 1.2rem; color: white;"></i>
+                                Issues <i class="im im-external-link" style="font-size: 1.2rem; color: inherit;"></i>
                             </button>
                             <button id="go-to-discussions-btn" class="repo-go-btn" style="margin-top: 1rem;" disabled>
-                                Discussions <i class="im im-external-link" style="font-size: 1.2rem; color: white;"></i>
+                                Discussions <i class="im im-external-link" style="font-size: 1.2rem; color: inherit;"></i>
                             </button>
                         </div>
                     </div>

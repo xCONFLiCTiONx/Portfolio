@@ -74,7 +74,7 @@
 
         // Check sessionStorage first for instantaneous transitions between pages
         try {
-            const stored = sessionStorage.getItem('portfolio_config_v4');
+            const stored = sessionStorage.getItem('portfolio_config_v5');
             if (stored) {
                 cachedConfig = JSON.parse(stored);
                 window.PortfolioConfig = cachedConfig;
@@ -97,7 +97,7 @@
                     if (res.ok) {
                         cachedConfig = await res.json();
                         window.PortfolioConfig = cachedConfig;
-                        try { sessionStorage.setItem('portfolio_config_v4', JSON.stringify(cachedConfig)); } catch (_) {}
+                        try { sessionStorage.setItem('portfolio_config_v5', JSON.stringify(cachedConfig)); } catch (_) {}
                         return cachedConfig;
                     }
                 } catch (e) {
@@ -121,6 +121,7 @@
                 },
                 navigation: [
                     { label: "Overview", path: "index.html", icon: "im im-home" },
+                    { label: "Games", path: "games/", icon: "im im-gamepad" },
                     { label: "Videos", path: "videos/", icon: "im im-video" },
                     { label: "Web Tools", path: "tools/index.html", icon: "im im-tools" },
                     { label: "Privacy", path: "privacy/", icon: "im im-shield" },
@@ -307,13 +308,14 @@
             const targetPath = item.path.toLowerCase().replace(/^\//, '');
 
             const cleanCurrent = currentPath.replace(/\/index\.html$/, '/').replace(/\/$/, '');
-            const isRootTarget = targetPath === 'index.html' || targetPath === '';
+            const cleanTarget = targetPath.replace(/\/index\.html$/, '/').replace(/\/$/, '');
+            const isRootTarget = cleanTarget === 'index.html' || cleanTarget === '';
             const isRootCurrent = cleanCurrent === '' || cleanCurrent === '/';
 
             let isActive = false;
             if (isRootTarget && isRootCurrent) {
                 isActive = true;
-            } else if (!isRootTarget && currentPath.endsWith(targetPath)) {
+            } else if (!isRootTarget && (cleanCurrent === '/' + cleanTarget || cleanCurrent.endsWith('/' + cleanTarget))) {
                 isActive = true;
             }
 
@@ -399,16 +401,16 @@
                 certBox.style.cssText = 'margin-top:16px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);font-size:12px;';
                 certBox.innerHTML = `
                     <div style="font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
-                        <i class="im im-shield" style="color:#0078D4;"></i>
+                        <i class="im im-shield" style="color:var(--accent-bright,#BBBCBF);"></i>
                         <span>Code Signing Certificate</span>
                     </div>
-                    <div style="opacity:0.75;line-height:1.4;margin-bottom:10px;">
+                    <div style="opacity:0.78;line-height:1.4;margin-bottom:10px;">
                         Install the public cert once on Windows to verify signed xCONFLiCTiONx apps &amp; installers.
                     </div>
-                    <a href="${certUrl}" download style="display:block;text-align:center;padding:7px 10px;border-radius:6px;background:#0078D4;color:#ffffff;font-weight:700;text-decoration:none;margin-bottom:6px;">
+                    <a href="${certUrl}" download style="display:block;text-align:center;padding:7px 10px;border-radius:6px;background:linear-gradient(135deg,#BBBCBF,#8E9299);color:#121214;font-weight:700;text-decoration:none;margin-bottom:6px;">
                         Download xCONFLiCTiONx.cer
                     </a>
-                    <a href="${certGuideUrl}" style="display:block;text-align:center;font-size:11px;opacity:0.8;text-decoration:none;">
+                    <a href="${certGuideUrl}" style="display:block;text-align:center;font-size:11px;opacity:0.84;text-decoration:none;">
                         Install instructions &amp; thumbprint &rarr;
                     </a>
                 `;

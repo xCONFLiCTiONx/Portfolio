@@ -1,8 +1,9 @@
-const CACHE_NAME = 'portfolio-v34';
+const CACHE_NAME = 'portfolio-v35';
 
 const ASSETS = [
   './',
   './index.html',
+  './games/',
   './contact/',
   './privacy/',
   './site.webmanifest',

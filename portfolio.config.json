@@ -1,10 +1,10 @@
-﻿{
+{
     "site":  {
                  "name":  "xCONFLiCTiONx",
                  "title":  "xCONFLiCTiONx — Privacy, Security \u0026 Technology",
                  "description":  "Software Developer Portfolio — Building open-source, local-first tools focused on privacy, security, system automation, and digital freedom.",
                  "author":  "xCONFLiCTiONx",
-                 "themeColor":  "#0b0d10",
+                 "themeColor":  "#141518",
                  "favicon":  "assets/favicon.ico",
                  "avatar":  "https://avatars.githubusercontent.com/u/12835195?v=4",
                  "canonicalBase":  "https://xconflictionx.cc",
@@ -20,6 +20,11 @@
                            "label":  "Overview",
                            "path":  "/",
                            "icon":  "im im-home"
+                       },
+                       {
+                           "label":  "Games",
+                           "path":  "games/",
+                           "icon":  "im im-gamepad"
                        },
                        {
                            "label":  "Videos",
@@ -54,6 +59,110 @@
                         "icon":  "im im-youtube"
                     }
                 ],
+    "games":  [
+                  {
+                      "id":  "voidforge",
+                      "title":  "Voidforge",
+                      "tagline":  "3D Deep-Space Mining, Combat & Sector Conquest",
+                      "description":  "Mine asteroid belts and subzero glacial ice fields, command 15 procedural 3D ships, breach Alien Space, and conquer 23 star systems — offline-first or synced via self-hosted xServer Sync.",
+                      "websiteUrl":  "https://voidforge.xconflictionx.cc/",
+                      "image":  "games/assets/voidforge.webp",
+                      "status":  "Open Beta",
+                      "platforms":  [
+                                        "Windows",
+                                        "Android"
+                                    ],
+                      "genre":  "Space Sim",
+                      "enabled":  true,
+                      "links":  [
+                                    {
+                                        "label":  "Game Jolt",
+                                        "url":  "https://gamejolt.com/games/Voidforge/1136707"
+                                    },
+                                    {
+                                        "label":  "GitHub",
+                                        "url":  "https://github.com/xCONFLiCTiONx/Voidforge"
+                                    },
+                                    {
+                                        "label":  "Trailer",
+                                        "url":  "videos/?project=voidforge-cinematic-trailer"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "the-unseen",
+                      "title":  "The Unseen — Area 1051",
+                      "tagline":  "Silent 2.5D Stealth-Escape Adventure",
+                      "description":  "Wake inside shattered glass, blend into dynamic darkness, warp through wall circuits, hijack patrolling VOLT-MK3 robots, and rescue 50 captive specimens across a rain-swept underground facility.",
+                      "websiteUrl":  "https://unseen.xconflictionx.cc/",
+                      "image":  "games/assets/the-unseen.webp",
+                      "status":  "Public Beta v1.1.0",
+                      "platforms":  [
+                                        "Android"
+                                    ],
+                      "genre":  "Stealth-Escape",
+                      "enabled":  true,
+                      "links":  [
+                                    {
+                                        "label":  "Releases",
+                                        "url":  "https://github.com/xCONFLiCTiONx/The-Unseen/releases"
+                                    },
+                                    {
+                                        "label":  "GitHub",
+                                        "url":  "https://github.com/xCONFLiCTiONx/The-Unseen"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "xgames",
+                      "title":  "xGames",
+                      "tagline":  "6 Classic Arcade Games, Reimagined",
+                      "description":  "Prism Stack, Neon Serpent, Prism Breaker, Cyber Maze, Void Invaders, and Hex Sweeper — classic arcade mechanics rebuilt with luminous visuals, procedural synth audio, and adaptive difficulty.",
+                      "websiteUrl":  "https://xgames.xconflictionx.cc/",
+                      "image":  "games/assets/xgames.webp",
+                      "status":  "Playable",
+                      "platforms":  [
+                                        "Android",
+                                        "Web"
+                                    ],
+                      "genre":  "Arcade Collection",
+                      "enabled":  true,
+                      "links":  [
+                                    {
+                                        "label":  "Play Online",
+                                        "url":  "https://xgames.xconflictionx.cc/play/"
+                                    },
+                                    {
+                                        "label":  "itch.io",
+                                        "url":  "https://xconflictionx.itch.io/xgames"
+                                    },
+                                    {
+                                        "label":  "GitHub",
+                                        "url":  "https://github.com/xCONFLiCTiONx/xGames"
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "deepcore",
+                      "title":  "DeepCore",
+                      "tagline":  "Grounded Sci-Fi Industrial Mining Simulator",
+                      "description":  "Operate a remote mining expedition on NACRE-9. Direct autonomous drilling crews, hauling rigs, refining pipelines, and orbital logistics in a deep subterranean moon operation.",
+                      "websiteUrl":  "https://deepcore.xconflictionx.cc/",
+                      "image":  "games/assets/deepcore.svg",
+                      "status":  "In Development",
+                      "platforms":  [
+                                        "Windows"
+                                    ],
+                      "genre":  "Industrial Sim",
+                      "enabled":  true,
+                      "links":  [
+                                    {
+                                        "label":  "GitHub",
+                                        "url":  "https://github.com/xCONFLiCTiONx/DeepCore"
+                                    }
+                                ]
+                  }
+              ],
     "tools":  [
                   {
                       "id":  "pdf-tools",

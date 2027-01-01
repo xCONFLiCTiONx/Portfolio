@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title class="user-name-title-js">Games | xCONFLiCTiONx</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- PACE.js site-wide page-load progress -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css">
+    <!-- PACE.js accent gray progress bar override -->
+    <style>
+      .pace .pace-progress { background: #BBBCBF !important; }
+      .pace .pace-progress-inner { box-shadow: 0 0 10px #9A9EA4, 0 0 5px #BBBCBF !important; }
+      .pace .pace-activity { border-top-color: #BBBCBF !important; border-left-color: #BBBCBF !important; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js"></script>
+    <meta name="description" id="meta-description-js" content="Games developed by xCONFLiCTiONx — Voidforge, The Unseen, xGames, and DeepCore. Each game links straight to its dedicated site.">
+    <link rel="canonical" href="https://xconflictionx.cc/games/" />
+    <meta name="theme-color" content="#141518">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../css/main.css?v=36">
+    <link rel="icon" id="favicon-js" href="../assets/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+    <!-- Open Graph / Social Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Games | xCONFLiCTiONx">
+    <meta property="og:description" content="Explore games built by xCONFLiCTiONx — Voidforge, The Unseen, xGames, and DeepCore.">
+    <meta property="og:url" content="https://xconflictionx.cc/games/">
+    <meta property="og:site_name" content="xCONFLiCTiONx">
+    <meta property="og:image" content="https://xconflictionx.cc/assets/og-image.png">
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Games | xCONFLiCTiONx">
+    <meta name="twitter:description" content="Explore games built by xCONFLiCTiONx — Voidforge, The Unseen, xGames, and DeepCore.">
+    <meta name="twitter:image" content="https://xconflictionx.cc/assets/og-image.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": "https://xconflictionx.cc/games/#webpage",
+      "url": "https://xconflictionx.cc/games/",
+      "name": "Games | xCONFLiCTiONx",
+      "inLanguage": "en",
+      "description": "Games developed by xCONFLiCTiONx, each linking directly to its official website.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://xconflictionx.cc/#person",
+        "name": "xCONFLiCTiONx"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://xconflictionx.cc/#organization",
+        "name": "xCONFLiCTiONx",
+        "url": "https://xconflictionx.cc/",
+        "sameAs": [
+          "https://github.com/xCONFLiCTiONx"
+        ]
+      }
+    }
+    </script>
+
+    <style>
+        .games-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.6rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.6rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .games-header-copy p {
+            margin: 0.6rem 0 0;
+            color: var(--text-secondary);
+            font-size: 1.42rem;
+            max-width: 60ch;
+        }
+
+        .games-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.55rem 1.2rem;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(187, 188, 191, 0.3);
+            color: var(--accent-hover);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .games-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.2rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .game-filters {
+            display: flex;
+            flex-wrap: wrap;
+            flex-wrap: balance;
+            gap: 0.7rem;
+        }
+
+        .filter-pill {
+            appearance: none;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+            border-radius: 999px;
+            padding: 0.6rem 1.3rem;
+            font-size: 1.28rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+
+        .filter-pill:hover {
+            color: var(--text-primary);
+            border-color: var(--border-hover);
+        }
+
+        .filter-pill[aria-pressed="true"] {
+            background: linear-gradient(135deg, #BBBCBF, #8E9299);
+            border-color: transparent;
+            color: #121214;
+            font-weight: 700;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+            gap: 2.2rem;
+        }
+
+        /* Subgrid-aligned card structure: media, header, content, footer */
+        .game-card {
+            position: relative;
+            container: game-card / inline-size;
+            grid-row: span 4;
+            display: grid;
+            grid-template-rows: auto auto 1fr auto;
+            grid-template-rows: subgrid;
+            row-gap: 0;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            overflow: clip;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .game-card:has(a.card-link:hover) {
+            transform: translateY(-3px);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .game-card:has(a.card-link:focus-visible) {
+            outline: 2px solid var(--accent-hover);
+            outline-offset: 2px;
+            border-color: var(--border-hover);
+        }
+
+        .game-card > img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background: #0f1013;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: transform 0.28s ease;
+        }
+
+        .game-card:has(a.card-link:hover) > img {
+            transform: scale(1.025);
+        }
+
+        .game-card-media-fallback {
+            aspect-ratio: 16 / 9;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            gap: 0.6rem;
+            padding: 2rem;
+            background:
+                radial-gradient(circle at 75% 30%, rgba(187, 188, 191, 0.14), transparent 55%),
+                linear-gradient(135deg, #1d1f24, #111215);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .game-card-media-fallback i {
+            font-size: 3.4rem;
+            color: var(--accent-bright);
+        }
+
+        .game-card-media-fallback span {
+            font-family: "Montserrat", sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--text-primary);
+        }
+
+        .game-card-head {
+            padding: 1.8rem 2rem 0.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .game-card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .game-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.85rem;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(187, 188, 191, 0.32);
+            color: var(--accent-hover);
+        }
+
+        .game-status::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-bright);
+            flex-shrink: 0;
+        }
+
+        .game-status[data-state="live"]::before {
+            background: var(--emerald);
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.55);
+        }
+
+        .game-chip {
+            font-size: 1.12rem;
+            font-weight: 600;
+            padding: 0.22rem 0.78rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+        }
+
+        .game-card-title {
+            margin: 0;
+            font-size: 2.05rem;
+            line-height: 1.25;
+            color: var(--text-primary);
+        }
+
+        .game-card-title a.card-link {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .game-card-title a.card-link:focus-visible {
+            outline: none;
+        }
+
+        .game-card-title a.card-link::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+
+        .game-card-tagline {
+            font-size: 1.32rem;
+            font-weight: 600;
+            color: var(--accent-bright);
+            margin: 0;
+        }
+
+        .game-card-desc {
+            padding: 0.4rem 2rem 1.8rem;
+            font-size: 1.38rem;
+            line-height: 1.58;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .game-card-foot {
+            padding: 1.35rem 2rem 1.8rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.9rem;
+        }
+
+        .game-card:has(a.card-link) footer a:not(.card-link),
+        .game-card:has(a.card-link) footer button {
+            position: relative;
+            z-index: 1;
+        }
+
+        .game-site-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.72rem 1.35rem;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #BBBCBF, #8E9299);
+            color: #121214;
+            font-size: 1.28rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.16s ease, transform 0.16s ease;
+        }
+
+        .game-site-cta:hover {
+            background: linear-gradient(135deg, #D4D6DA, #A8ACB2);
+            color: #121214;
+            transform: translateY(-1px);
+        }
+
+        .game-extra-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .game-link-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.6rem 1.05rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+            font-size: 1.22rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+        }
+
+        .game-link-pill:hover {
+            color: var(--text-primary);
+            border-color: var(--border-hover);
+            background: rgba(187, 188, 191, 0.1);
+        }
+
+        .games-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4.5rem 2rem;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px dashed var(--border-strong);
+            color: var(--text-secondary);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (forced-colors: active) {
+            .filter-pill[aria-pressed="true"],
+            .game-site-cta,
+            .game-status {
+                outline: 1px solid Highlight;
+            }
+            .game-card:has(a.card-link:hover) {
+                border-color: Highlight;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header class="site-header">
+        <nav class="nav-content">
+            <div class="nav-brand">
+                <a href="../index.html">
+                    <span id="header-avatar" class="nav-logo"><img src="https://avatars.githubusercontent.com/u/12835195?v=4" alt="xCONFLiCTiONx" onerror="if(this.src!=='../assets/favicon.ico')this.src='../assets/favicon.ico';"></span>
+                    <span class="user-name-js">xCONFLiCTiONx</span>
+                </a>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+                <i class="im im-menu"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../index.html"><i class="im im-home"></i> Overview</a></li>
+                <li><a href="./" class="active"><i class="im im-gamepad"></i> Games</a></li>
+                <li><a href="../videos/"><i class="im im-video"></i> Videos</a></li>
+                <li><a href="../tools/"><i class="im im-tools"></i> Web Tools</a></li>
+                <li><a href="../privacy/"><i class="im im-shield"></i> Privacy</a></li>
+                <li><a href="../contact/"><i class="im im-paperplane"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Sidebar: Profile Info -->
+        <aside class="sidebar profile-sidebar">
+            <div id="profile-avatar" class="profile-avatar"></div>
+            <h1 id="profile-name" class="profile-name user-name-js">xCONFLiCTiONx</h1>
+            <span id="profile-handle" class="profile-handle">Software Developer</span>
+            <p id="profile-bio" class="profile-bio"></p>
+            <ul id="profile-metadata" class="profile-metadata"></ul>
+        </aside>
+
+        <!-- Main Content: Games Catalog -->
+        <section class="main-content" aria-labelledby="games-heading">
+            <div class="games-header">
+                <div class="games-header-copy">
+                    <h2 id="games-heading" class="section-title" style="border:0;padding:0;margin:0;">Games</h2>
+                    <p>Original games and interactive collections — each hosted on its own dedicated site with docs, builds, and updates.</p>
+                </div>
+                <span id="gamesCount" class="games-count">0 Games</span>
+            </div>
+
+            <div class="games-toolbar">
+                <div id="gameFilters" class="game-filters" role="group" aria-label="Filter games by platform">
+                    <button type="button" class="filter-pill" data-platform="all" aria-pressed="true">All</button>
+                </div>
+                <div class="repo-search-wrap">
+                    <input id="gameSearchInput" class="repo-search-input" type="search" placeholder="Filter games..." aria-label="Filter games">
+                </div>
+            </div>
+
+            <div id="gamesGrid" class="games-grid">
+                <div class="repo-loader">
+                    <i class="im im-spinner im-spin"></i> Loading games...
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container" style="display: block;">
+            <p>&copy; 2026 <span class="user-name-js">xCONFLiCTiONx</span>. Independent games with zero telemetry.</p>
+        </div>
+    </footer>
+
+    <script src="../js/framework.js"></script>
+    <script src="../js/jquery-3.2.1.min.js"></script>
+    <script src="../js/github-fetch.js?v=25"></script>
+    <script>
+        (async function () {
+            const FALLBACK_GAMES = [
+                {
+                    id: "voidforge",
+                    title: "Voidforge",
+                    tagline: "3D Deep-Space Mining, Combat & Sector Conquest",
+                    description: "Mine asteroid belts and subzero glacial ice fields, command 15 procedural 3D ships, breach Alien Space, and conquer 23 star systems — offline-first or synced via self-hosted xServer Sync.",
+                    websiteUrl: "https://voidforge.xconflictionx.cc/",
+                    image: "games/assets/voidforge.webp",
+                    status: "Open Beta",
+                    platforms: ["Windows", "Android"],
+                    genre: "Space Sim",
+                    enabled: true,
+                    links: [
+                        { label: "Game Jolt", url: "https://gamejolt.com/games/Voidforge/1136707" },
+                        { label: "GitHub", url: "https://github.com/xCONFLiCTiONx/Voidforge" },
+                        { label: "Trailer", url: "videos/?project=voidforge-cinematic-trailer" }
+                    ]
+                },
+                {
+                    id: "the-unseen",
+                    title: "The Unseen — Area 1051",
+                    tagline: "Silent 2.5D Stealth-Escape Adventure",
+                    description: "Wake inside shattered glass, blend into dynamic darkness, warp through wall circuits, hijack patrolling VOLT-MK3 robots, and rescue 50 captive specimens across a rain-swept underground facility.",
+                    websiteUrl: "https://unseen.xconflictionx.cc/",
+                    image: "games/assets/the-unseen.webp",
+                    status: "Public Beta v1.1.0",
+                    platforms: ["Android"],
+                    genre: "Stealth-Escape",
+                    enabled: true,
+                    links: [
+                        { label: "Releases", url: "https://github.com/xCONFLiCTiONx/The-Unseen/releases" },
+                        { label: "GitHub", url: "https://github.com/xCONFLiCTiONx/The-Unseen" }
+                    ]
+                },
+                {
+                    id: "xgames",
+                    title: "xGames",
+                    tagline: "6 Classic Arcade Games, Reimagined",
+                    description: "Prism Stack, Neon Serpent, Prism Breaker, Cyber Maze, Void Invaders, and Hex Sweeper — classic arcade mechanics rebuilt with luminous visuals, procedural synth audio, and adaptive difficulty.",
+                    websiteUrl: "https://xgames.xconflictionx.cc/",
+                    image: "games/assets/xgames.webp",
+                    status: "Playable",
+                    platforms: ["Android", "Web"],
+                    genre: "Arcade Collection",
+                    enabled: true,
+                    links: [
+                        { label: "Play Online", url: "https://xgames.xconflictionx.cc/play/" },
+                        { label: "itch.io", url: "https://xconflictionx.itch.io/xgames" },
+                        { label: "GitHub", url: "https://github.com/xCONFLiCTiONx/xGames" }
+                    ]
+                },
+                {
+                    id: "deepcore",
+                    title: "DeepCore",
+                    tagline: "Grounded Sci-Fi Industrial Mining Simulator",
+                    description: "Operate a remote mining expedition on NACRE-9. Direct autonomous drilling crews, hauling rigs, refining pipelines, and orbital logistics in a deep subterranean moon operation.",
+                    websiteUrl: "https://deepcore.xconflictionx.cc/",
+                    image: "games/assets/deepcore.svg",
+                    status: "In Development",
+                    platforms: ["Windows"],
+                    genre: "Industrial Sim",
+                    enabled: true,
+                    links: [
+                        { label: "GitHub", url: "https://github.com/xCONFLiCTiONx/DeepCore" }
+                    ]
+                }
+            ];
+
+            function isExternalUrl(url) {
+                return /^https?:\/\//i.test(url || "");
+            }
+
+            function resolveSafeUrl(rawUrl) {
+                if (!rawUrl || typeof rawUrl !== "string") return "";
+                const trimmed = rawUrl.trim();
+                if (/^(?:javascript|data|vbscript):/i.test(trimmed)) return "";
+                if (isExternalUrl(trimmed)) return trimmed;
+                if (window.PortfolioFramework && typeof window.PortfolioFramework.toRelativeUrl === "function") {
+                    return window.PortfolioFramework.toRelativeUrl(trimmed);
+                }
+                return "../" + trimmed.replace(/^\/+/, "");
+            }
+
+            function statusKind(statusText) {
+                const s = String(statusText || "").toLowerCase();
+                if (s.includes("beta") || s.includes("playable") || s.includes("released") || s.includes("live")) {
+                    return "live";
+                }
+                return "dev";
+            }
+
+            function iconForLink(label) {
+                const l = String(label || "").toLowerCase();
+                if (l.includes("github")) return "im im-github";
+                if (l.includes("trailer") || l.includes("video")) return "im im-play";
+                if (l.includes("play")) return "im im-gamepad";
+                return "im im-external-link";
+            }
+
+            let games = FALLBACK_GAMES;
+            try {
+                const resp = await fetch("../portfolio.config.json?v=" + Date.now(), { cache: "no-store" });
+                if (resp.ok) {
+                    const cfg = await resp.json();
+                    if (Array.isArray(cfg && cfg.games)) {
+                        games = cfg.games;
+                    }
+                }
+            } catch (_) {
+                // Keep fallback data when opened via file://
+            }
+
+            const enabledGames = games.filter(g => g && g.enabled !== false && g.title);
+            const grid = document.getElementById("gamesGrid");
+            const countEl = document.getElementById("gamesCount");
+            const filtersEl = document.getElementById("gameFilters");
+            const searchInput = document.getElementById("gameSearchInput");
+
+            let activePlatform = "all";
+
+            // Build unique platform pills from catalog
+            const platformSet = new Set();
+            for (const g of enabledGames) {
+                if (Array.isArray(g.platforms)) {
+                    for (const p of g.platforms) {
+                        if (p) platformSet.add(String(p));
+                    }
+                }
+            }
+
+            const platforms = Array.from(platformSet).sort((a, b) => a.localeCompare(b));
+            for (const plat of platforms) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "filter-pill";
+                btn.dataset.platform = plat.toLowerCase();
+                btn.setAttribute("aria-pressed", "false");
+                btn.textContent = plat;
+                filtersEl.appendChild(btn);
+            }
+
+            function makeFallbackMedia(title) {
+                const box = document.createElement("div");
+                box.className = "game-card-media-fallback";
+                const icon = document.createElement("i");
+                icon.className = "im im-gamepad";
+                icon.setAttribute("aria-hidden", "true");
+                const text = document.createElement("span");
+                text.textContent = title;
+                box.append(icon, text);
+                return box;
+            }
+
+            function buildCard(game, index) {
+                const article = document.createElement("article");
+                article.className = "game-card";
+                const websiteHref = resolveSafeUrl(game.websiteUrl);
+                const websiteIsExternal = isExternalUrl(game.websiteUrl);
+
+                // Region 1: Media (direct child)
+                const imgHref = resolveSafeUrl(game.image);
+                if (imgHref) {
+                    const img = document.createElement("img");
+                    img.src = imgHref;
+                    img.alt = game.title + " cover art";
+                    img.width = 1280;
+                    img.height = 720;
+                    if (index === 0) {
+                        img.setAttribute("fetchpriority", "high");
+                    } else {
+                        img.loading = "lazy";
+                    }
+                    img.addEventListener("error", () => {
+                        img.replaceWith(makeFallbackMedia(game.title));
+                    }, { once: true });
+                    article.appendChild(img);
+                } else {
+                    article.appendChild(makeFallbackMedia(game.title));
+                }
+
+                // Region 2: Header (direct child)
+                const header = document.createElement("header");
+                header.className = "game-card-head";
+
+                const meta = document.createElement("div");
+                meta.className = "game-card-meta";
+                if (game.status) {
+                    const statusBadge = document.createElement("span");
+                    statusBadge.className = "game-status";
+                    statusBadge.dataset.state = statusKind(game.status);
+                    statusBadge.textContent = game.status;
+                    meta.appendChild(statusBadge);
+                }
+                if (game.genre) {
+                    const genreChip = document.createElement("span");
+                    genreChip.className = "game-chip";
+                    genreChip.textContent = game.genre;
+                    meta.appendChild(genreChip);
+                }
+                if (Array.isArray(game.platforms)) {
+                    for (const plat of game.platforms) {
+                        const platChip = document.createElement("span");
+                        platChip.className = "game-chip";
+                        platChip.textContent = plat;
+                        meta.appendChild(platChip);
+                    }
+                }
+                if (meta.childElementCount > 0) {
+                    header.appendChild(meta);
+                }
+
+                const h3 = document.createElement("h3");
+                h3.className = "game-card-title";
+                if (websiteHref) {
+                    const titleLink = document.createElement("a");
+                    titleLink.className = "card-link";
+                    titleLink.href = websiteHref;
+                    if (websiteIsExternal) {
+                        titleLink.target = "_blank";
+                        titleLink.rel = "noopener noreferrer";
+                    }
+                    titleLink.textContent = game.title;
+                    h3.appendChild(titleLink);
+                } else {
+                    h3.textContent = game.title;
+                }
+                header.appendChild(h3);
+
+                if (game.tagline) {
+                    const tag = document.createElement("p");
+                    tag.className = "game-card-tagline";
+                    tag.textContent = game.tagline;
+                    header.appendChild(tag);
+                }
+
+                article.appendChild(header);
+
+                // Region 3: Content (direct child)
+                const desc = document.createElement("p");
+                desc.className = "game-card-desc";
+                desc.textContent = game.description || "";
+                article.appendChild(desc);
+
+                // Region 4: Footer actions (direct child)
+                const footer = document.createElement("footer");
+                footer.className = "game-card-foot";
+
+                if (websiteHref) {
+                    const cta = document.createElement("a");
+                    cta.className = "game-site-cta";
+                    cta.href = websiteHref;
+                    if (websiteIsExternal) {
+                        cta.target = "_blank";
+                        cta.rel = "noopener noreferrer";
+                    }
+                    const ctaLabel = document.createElement("span");
+                    ctaLabel.textContent = "Visit Site ";
+                    const sr = document.createElement("span");
+                    sr.className = "sr-only";
+                    sr.textContent = "for " + game.title;
+                    const arrow = document.createElement("span");
+                    arrow.setAttribute("aria-hidden", "true");
+                    arrow.textContent = "↗";
+                    cta.append(ctaLabel, sr, arrow);
+                    footer.appendChild(cta);
+                }
+
+                if (Array.isArray(game.links) && game.links.length > 0) {
+                    const extra = document.createElement("div");
+                    extra.className = "game-extra-links";
+                    for (const link of game.links) {
+                        const href = resolveSafeUrl(link && link.url);
+                        if (!href || !link.label) continue;
+                        const a = document.createElement("a");
+                        a.className = "game-link-pill";
+                        a.href = href;
+                        if (isExternalUrl(link.url)) {
+                            a.target = "_blank";
+                            a.rel = "noopener noreferrer";
+                        }
+                        const icon = document.createElement("i");
+                        icon.className = iconForLink(link.label);
+                        icon.setAttribute("aria-hidden", "true");
+                        const txt = document.createElement("span");
+                        txt.textContent = link.label;
+                        a.append(icon, txt);
+                        extra.appendChild(a);
+                    }
+                    if (extra.childElementCount > 0) {
+                        footer.appendChild(extra);
+                    }
+                }
+
+                article.appendChild(footer);
+                return article;
+            }
+
+            function render() {
+                const q = (searchInput.value || "").trim().toLowerCase();
+                const filtered = enabledGames.filter(g => {
+                    const platMatch = activePlatform === "all" ||
+                        (Array.isArray(g.platforms) && g.platforms.some(p => String(p).toLowerCase() === activePlatform));
+                    if (!platMatch) return false;
+                    if (!q) return true;
+                    const haystack = [
+                        g.title,
+                        g.tagline,
+                        g.description,
+                        g.genre,
+                        g.status,
+                        ...(Array.isArray(g.platforms) ? g.platforms : [])
+                    ].join(" ").toLowerCase();
+                    return haystack.includes(q);
+                });
+
+                countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "Game" : "Games"}`;
+                grid.innerHTML = "";
+
+                if (filtered.length === 0) {
+                    const empty = document.createElement("div");
+                    empty.className = "games-empty";
+                    const p = document.createElement("p");
+                    p.textContent = enabledGames.length === 0
+                        ? "No games are currently enabled in portfolio.config.json."
+                        : "No games match the current filter.";
+                    empty.appendChild(p);
+                    grid.appendChild(empty);
+                    return;
+                }
+
+                filtered.forEach((game, idx) => grid.appendChild(buildCard(game, idx)));
+            }
+
+            filtersEl.addEventListener("click", (e) => {
+                const btn = e.target.closest(".filter-pill");
+                if (!btn) return;
+                activePlatform = btn.dataset.platform || "all";
+                filtersEl.querySelectorAll(".filter-pill").forEach(b => {
+                    b.setAttribute("aria-pressed", String(b === btn));
+                });
+                render();
+            });
+
+            searchInput.addEventListener("input", render);
+
+            render();
+        })();
+    </script>
+</body>
+</html>

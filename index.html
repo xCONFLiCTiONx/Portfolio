@@ -7,21 +7,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- PACE.js site-wide page-load progress -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.min.css">
-    <!-- PACE.js accent blue progress bar override -->
+    <!-- PACE.js accent gray progress bar override -->
     <style>
-      .pace .pace-progress { background: #0078D4 !important; }
-      .pace .pace-progress-inner { box-shadow: 0 0 10px #0078D4, 0 0 5px #0078D4 !important; }
-      .pace .pace-activity { border-top-color: #0078D4 !important; border-left-color: #0078D4 !important; }
+      .pace .pace-progress { background: #BBBCBF !important; }
+      .pace .pace-progress-inner { box-shadow: 0 0 10px #9A9EA4, 0 0 5px #BBBCBF !important; }
+      .pace .pace-activity { border-top-color: #BBBCBF !important; border-left-color: #BBBCBF !important; }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js"></script>
     <meta name="description" id="meta-description-js"
         content="Software Developer Portfolio - Building tools for freedom & productivity.">
     <link rel="canonical" href="https://xconflictionx.cc/" />
-    <meta name="theme-color" content="#0b0d10">
+    <meta name="theme-color" content="#141518">
     <link rel="manifest" href="site.webmanifest">
     <link rel="preload" href="/fonts/montserrat/montserrat-semibold-webfont.woff2" as="font" type="font/woff2"
         crossorigin>
-    <link rel="stylesheet" href="css/main.css?v=35">
+    <link rel="stylesheet" href="css/main.css?v=36">
     <link rel="icon" id="favicon-js" href="assets/favicon.ico" type="image/x-icon">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
@@ -85,6 +85,7 @@
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" class="active"><i class="im im-home"></i> Overview</a></li>
+                <li><a href="games/"><i class="im im-gamepad"></i> Games</a></li>
                 <li><a href="videos/"><i class="im im-video"></i> Videos</a></li>
                 <li><a href="tools/index.html"><i class="im im-tools"></i> Web Tools</a></li>
                 <li><a href="privacy/"><i class="im im-shield"></i> Privacy</a></li>
@@ -114,18 +115,18 @@
             <div id="profile-cert-box"
                 style="margin-top:16px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);font-size:12px;">
                 <div style="font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
-                    <i class="im im-shield" style="color:#0078D4;"></i>
+                    <i class="im im-shield" style="color:var(--accent-bright,#BBBCBF);"></i>
                     <span>Code Signing Certificate</span>
                 </div>
-                <div style="opacity:0.75;line-height:1.4;margin-bottom:10px;">
+                <div style="opacity:0.78;line-height:1.4;margin-bottom:10px;">
                     Install the public cert once on Windows to verify signed xCONFLiCTiONx apps &amp; installers.
                 </div>
                 <a href="xsoft/xCONFLiCTiONx.cer" download
-                    style="display:block;text-align:center;padding:7px 10px;border-radius:6px;background:#0078D4;color:#121214;font-weight:700;text-decoration:none;margin-bottom:6px;">
+                    style="display:block;text-align:center;padding:7px 10px;border-radius:6px;background:linear-gradient(135deg,#BBBCBF,#8E9299);color:#121214;font-weight:700;text-decoration:none;margin-bottom:6px;">
                     Download xCONFLiCTiONx.cer
                 </a>
                 <a href="xsoft/"
-                    style="display:block;text-align:center;font-size:11px;opacity:0.8;text-decoration:none;">
+                    style="display:block;text-align:center;font-size:11px;opacity:0.84;text-decoration:none;">
                     Install instructions &amp; thumbprint &rarr;
                 </a>
             </div>
@@ -133,13 +134,13 @@
             <div id="profile-video-banners"
                 style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;">
                 <a href="videos/"
-                    style="display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px;border-radius:8px;background:linear-gradient(135deg,rgba(0, 120, 212,0.16),rgba(0, 120, 212,0.04));border:1px solid rgba(0, 120, 212,0.35);color:#f0f6fc;text-decoration:none;">
+                    style="display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px;border-radius:8px;background:linear-gradient(135deg,rgba(187, 188, 191,0.14),rgba(118, 120, 122,0.04));border:1px solid rgba(187, 188, 191,0.34);color:#f4f5f7;text-decoration:none;">
                     <span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;line-height:1.2;">
                         <span
-                            style="display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;background:#0078D4;color:#121214;font-size:10px;flex-shrink:0;">&#9654;</span>
+                            style="display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;background:#BBBCBF;color:#121214;font-size:10px;flex-shrink:0;">&#9654;</span>
                         <span>Project Videos</span>
                     </span>
-                    <span style="font-size:11px;opacity:0.78;line-height:1.3;">Watch showcases &rarr;</span>
+                    <span style="font-size:11px;opacity:0.8;line-height:1.3;">Watch showcases &rarr;</span>
                 </a>
                 <a href="https://www.youtube.com/@xCONFLiCTiONx" target="_blank" rel="noopener noreferrer"
                     style="display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px;border-radius:8px;background:linear-gradient(135deg,rgba(255,0,0,0.18),rgba(255,0,0,0.05));border:1px solid rgba(255,68,68,0.4);color:#f0f6fc;text-decoration:none;">
@@ -179,62 +180,6 @@
                     <a href="xsoft/" class="hero-btn">
                         <i class="im im-shield"></i>
                         <span>Code Signing Cert</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Voidforge Open Beta Spotlight -->
-            <div style="margin: 0 0 22px; padding: 22px 24px; border-radius: 14px; background: linear-gradient(135deg, rgba(0, 120, 212, 0.22), rgba(24, 24, 24, 0.92)); border: 1px solid rgba(0, 120, 212, 0.52); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 24px rgba(0, 120, 212, 0.18); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
-                <div style="flex: 1 1 320px;">
-                    <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #5CB3FF; background: rgba(0, 120, 212, 0.18); border: 1px solid rgba(0, 120, 212, 0.45); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;">
-                        <span>&#9733;</span>
-                        <span>Open Beta &bull; Looking for Testers!</span>
-                    </div>
-                    <h3 style="font-size: 20px; font-weight: 800; color: #ffffff; margin: 0 0 6px;">Voidforge &mdash; 3D Deep-Space Sandbox (Windows &amp; Android)</h3>
-                    <p style="font-size: 14px; color: #b4bcc8; margin: 0; line-height: 1.55;">
-                        Mine asteroid belts &amp; glacial ice fields, command 15 procedural 3D ships, breach Alien Space, and conquer 23 star systems. Try the Open Beta and help shape the galaxy!
-                    </p>
-                </div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="https://voidforge.xconflictionx.cc/" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-primary">
-                        <span>&#9654;</span>
-                        <span>Play Voidforge</span>
-                    </a>
-                    <a href="https://gamejolt.com/games/Voidforge/1136707" target="_blank" rel="noopener noreferrer" class="hero-btn">
-                        <span>↗</span>
-                        <span>Game Jolt</span>
-                    </a>
-                    <a href="contact/" class="hero-btn">
-                        <i class="im im-paperplane"></i>
-                        <span>Send Feedback</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- xGames Spotlight -->
-            <div style="margin: 0 0 22px; padding: 22px 24px; border-radius: 14px; background: linear-gradient(135deg, rgba(243, 128, 32, 0.20), rgba(24, 24, 24, 0.92)); border: 1px solid rgba(243, 128, 32, 0.52); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 24px rgba(243, 128, 32, 0.16); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
-                <div style="flex: 1 1 320px;">
-                    <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FAAD3F; background: rgba(243, 128, 32, 0.18); border: 1px solid rgba(243, 128, 32, 0.45); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;">
-                        <span>&#9733;</span>
-                        <span>6 Reimagined Classics &bull; Android &amp; Web</span>
-                    </div>
-                    <h3 style="font-size: 20px; font-weight: 800; color: #ffffff; margin: 0 0 6px;">xGames &mdash; Classic Gameplay, Completely Reimagined</h3>
-                    <p style="font-size: 14px; color: #b4bcc8; margin: 0; line-height: 1.55;">
-                        Prism Stack, Neon Serpent, Prism Breaker, Cyber Maze, Void Invaders &amp; Hex Sweeper &mdash; exact classic mechanics with luminous obsidian visuals, procedural synth audio, and adaptive progressive difficulty.
-                    </p>
-                </div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="https://xgames.xconflictionx.cc/" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-primary">
-                        <span>&#9654;</span>
-                        <span>Play xGames</span>
-                    </a>
-                    <a href="https://xconflictionx.itch.io/xgames" target="_blank" rel="noopener noreferrer" class="hero-btn">
-                        <span>↗</span>
-                        <span>itch.io</span>
-                    </a>
-                    <a href="https://github.com/xCONFLiCTiONx/xGames" target="_blank" rel="noopener noreferrer" class="hero-btn">
-                        <i class="im im-github"></i>
-                        <span>GitHub</span>
                     </a>
                 </div>
             </div>

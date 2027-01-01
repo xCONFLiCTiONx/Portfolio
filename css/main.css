@@ -1,6 +1,6 @@
 /* ===================================================================
  * xCONFLiCTiONx Sovereign Developer Portfolio
- * Deep Dark Blue Redesign
+ * Metallic Steel Gray Redesign (matched to xCONFLiCTiONx emblem)
  * =================================================================== */
 
 @import url("iconic/css/iconmonstr-iconic-font.min.css");
@@ -22,26 +22,29 @@
 :root {
     color-scheme: dark;
     --bg-base: #181818;
-    --bg-surface: rgba(16, 20, 29, 0.78);
-    --bg-surface-solid: #111620;
-    --bg-elevated: rgba(23, 29, 42, 0.92);
+    --bg-surface: rgba(20, 21, 24, 0.84);
+    --bg-surface-solid: #141518;
+    --bg-elevated: rgba(28, 30, 34, 0.94);
     --border-subtle: rgba(255, 255, 255, 0.08);
     --border-strong: rgba(255, 255, 255, 0.14);
-    --border-hover: rgba(0, 120, 212, 0.48);
-    --accent: #0078D4;
-    --accent-bright: #3898FF;
-    --accent-soft: rgba(0, 120, 212, 0.14);
-    --accent-glow: rgba(0, 120, 212, 0.25);
-    --cyan: #38bdf8;
+    --border-hover: rgba(187, 188, 191, 0.48);
+    --accent: #9A9EA4;
+    --accent-mid: #76787A;
+    --accent-bright: #BBBCBF;
+    --accent-hover: #D4D6DA;
+    --accent-soft: rgba(154, 158, 164, 0.14);
+    --accent-glow: rgba(187, 188, 191, 0.22);
+    --accent-ink: #121214;
+    --cyan: #A4A8AE;
     --emerald: #22c55e;
-    --text-primary: #f4f7fb;
-    --text-secondary: #98a4b8;
-    --text-muted: #6e7b91;
+    --text-primary: #f4f5f7;
+    --text-secondary: #a4a8ae;
+    --text-muted: #8e9299;
     --radius-sm: 8px;
     --radius-md: 14px;
     --radius-lg: 20px;
-    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
-    --shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.52);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.38);
+    --shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.56);
 }
 
 /* Reset & Base
@@ -65,9 +68,9 @@ ul {
 body {
     background-color: var(--bg-base);
     background-image:
-        radial-gradient(ellipse 75% 45% at 12% -8%, rgba(0, 120, 212, 0.13), transparent 62%),
-        radial-gradient(ellipse 65% 40% at 88% 0%, rgba(56, 189, 248, 0.09), transparent 58%),
-        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        radial-gradient(ellipse 75% 45% at 12% -8%, rgba(187, 188, 191, 0.10), transparent 62%),
+        radial-gradient(ellipse 65% 40% at 88% 0%, rgba(118, 120, 122, 0.08), transparent 58%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 28px 28px;
     background-attachment: fixed;
     color: var(--text-primary);
@@ -87,7 +90,7 @@ a {
 }
 
 a:hover {
-    color: #66BCFF;
+    color: var(--accent-hover);
     text-decoration: none;
 }
 
@@ -145,7 +148,7 @@ body.no-footer footer.site-footer {
 /* Header & Navigation
  * ------------------------------------------------------------------- */
 header.site-header {
-    background: rgba(9, 11, 16, 0.74);
+    background: rgba(14, 15, 18, 0.78);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     border-bottom: 1px solid var(--border-subtle);
@@ -187,8 +190,8 @@ header.site-header {
     border-radius: 50%;
     background: var(--bg-surface-solid);
     overflow: hidden;
-    border: 1.5px solid rgba(0, 120, 212, 0.55);
-    box-shadow: 0 0 18px rgba(0, 120, 212, 0.22);
+    border: 1.5px solid rgba(187, 188, 191, 0.52);
+    box-shadow: 0 0 18px rgba(187, 188, 191, 0.16);
     flex-shrink: 0;
 }
 
@@ -250,8 +253,8 @@ header.site-header {
 .nav-links a.active {
     color: #ffffff;
     background: var(--accent-soft);
-    border-color: rgba(0, 120, 212, 0.42);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border-color: rgba(187, 188, 191, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .nav-links a.active i {
@@ -276,8 +279,8 @@ header.site-header {
     width: 156px;
     height: 156px;
     border-radius: 50%;
-    border: 2px solid rgba(0, 120, 212, 0.55);
-    box-shadow: 0 0 0 5px rgba(0, 120, 212, 0.1), 0 16px 36px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(187, 188, 191, 0.52);
+    box-shadow: 0 0 0 5px rgba(154, 158, 164, 0.1), 0 16px 36px rgba(0, 0, 0, 0.5);
     margin: 0 auto 1.8rem;
     background: var(--bg-surface-solid);
     overflow: hidden;
@@ -286,7 +289,7 @@ header.site-header {
 
 .profile-avatar:hover {
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 0 0 6px rgba(0, 120, 212, 0.18), 0 20px 42px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 6px rgba(187, 188, 191, 0.18), 0 20px 42px rgba(0, 0, 0, 0.6);
 }
 
 .profile-avatar img {
@@ -310,7 +313,7 @@ header.site-header {
     font-size: 1.3rem;
     color: var(--accent-bright);
     background: var(--accent-soft);
-    border: 1px solid rgba(0, 120, 212, 0.26);
+    border: 1px solid rgba(187, 188, 191, 0.28);
     border-radius: 999px;
     padding: 0.25rem 1.1rem;
     margin: 0 auto 1.8rem;
@@ -387,8 +390,8 @@ header.site-header {
 .home-hero {
     position: relative;
     background:
-        radial-gradient(circle at 92% 18%, rgba(0, 120, 212, 0.18), transparent 46%),
-        radial-gradient(circle at 10% 100%, rgba(56, 189, 248, 0.1), transparent 48%),
+        radial-gradient(circle at 92% 18%, rgba(187, 188, 191, 0.14), transparent 46%),
+        radial-gradient(circle at 10% 100%, rgba(118, 120, 122, 0.11), transparent 48%),
         var(--bg-surface);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
@@ -409,7 +412,7 @@ header.site-header {
     text-transform: uppercase;
     color: var(--accent-bright);
     background: var(--accent-soft);
-    border: 1px solid rgba(0, 120, 212, 0.32);
+    border: 1px solid rgba(187, 188, 191, 0.34);
     border-radius: 999px;
     padding: 0.4rem 1.2rem;
     margin-bottom: 1.4rem;
@@ -465,16 +468,16 @@ header.site-header {
 }
 
 .hero-btn-primary {
-    background: linear-gradient(135deg, #0078D4, #2B95EB);
+    background: linear-gradient(135deg, #BBBCBF, #8E9299);
     border-color: transparent;
-    color: #ffffff;
-    box-shadow: 0 8px 24px rgba(0, 120, 212, 0.28);
+    color: #121214;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .hero-btn-primary:hover {
-    background: linear-gradient(135deg, #1084DD, #5CB3FF);
-    color: #ffffff;
-    box-shadow: 0 12px 28px rgba(0, 120, 212, 0.38);
+    background: linear-gradient(135deg, #D4D6DA, #A8ACB2);
+    color: #121214;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 /* Featured Transmissions Strip on Home Page */
@@ -606,8 +609,8 @@ header.site-header {
 }
 
 .repo-search-input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.16);
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 0 3px rgba(187, 188, 191, 0.16);
 }
 
 /* Repository Bento Card Grid
@@ -669,9 +672,9 @@ header.site-header {
 }
 
 .repo-code-btn {
-    background: rgba(0, 120, 212, 0.14);
+    background: rgba(154, 158, 164, 0.14);
     color: var(--accent-bright);
-    border: 1px solid rgba(0, 120, 212, 0.35);
+    border: 1px solid rgba(187, 188, 191, 0.34);
     border-radius: 8px;
     padding: 0.55rem 1.15rem;
     font-size: 1.28rem;
@@ -684,9 +687,9 @@ header.site-header {
 }
 
 .repo-code-btn:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0b0d10;
+    background: var(--accent-bright);
+    border-color: var(--accent-bright);
+    color: var(--accent-ink);
 }
 
 .repo-code-btn i {
@@ -699,7 +702,7 @@ header.site-header {
     top: calc(100% + 8px);
     right: 0;
     width: min(340px, calc(100dvw - 48px));
-    background: #121723;
+    background: #1a1b1f;
     border: 1px solid var(--border-strong);
     border-radius: 12px;
     padding: 1.5rem;
@@ -888,7 +891,7 @@ footer.site-footer {
     text-align: center;
     color: var(--text-muted);
     font-size: 1.25rem;
-    background: rgba(9, 11, 16, 0.45);
+    background: rgba(14, 15, 18, 0.5);
 }
 
 /* Responsive
@@ -927,7 +930,7 @@ footer.site-footer {
         top: 100%;
         left: 0;
         right: 0;
-        background: rgba(9, 11, 16, 0.96);
+        background: rgba(14, 15, 18, 0.96);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         flex-direction: column;
@@ -977,4 +980,23 @@ footer.site-footer {
 @keyframes spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
+}
+
+/* Forced Colors (Windows High Contrast) Support */
+@media (forced-colors: active) {
+    .nav-links a.active,
+    .hero-btn-primary,
+    .repo-code-btn {
+        outline: 1px solid Highlight;
+    }
+    .repo-item:hover,
+    .featured-video-pill:hover {
+        border-color: Highlight;
+    }
+}
+
+/* Keyboard Focus Visibility */
+:focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 2px;
 }

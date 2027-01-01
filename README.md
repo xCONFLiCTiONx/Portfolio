@@ -32,6 +32,7 @@ Fork the repository, edit a single `portfolio.config.json` file, and deploy stra
 |---|---|---|
 | **Core Framework & Config** | `portfolio.config.json`, `js/framework.js` | Loads site metadata, builds the shared header/sidebar/footer shell, and powers dynamic navigation and GitHub data. |
 | **Browser Tools Directory** | `tools/*` | Modular client-side utilities (PDF Studio, Image Tool, SEO Generator, Security Audit, Privacy Test, Tunnel Test, Zero Hour, BlackBox Shell, etc.). |
+| **Games Directory** | `games/`, `add-game.ps1` | Clean card catalog driven by `portfolio.config.json` linking each game to its own dedicated site and platform pages. |
 | **Video Showcase** | `videos/` | Filterable project video gallery driven by `portfolio.config.json` and `videos/videos-data.js`. |
 | **Optional Edge Functions** | `functions/`, `tools/site-grade/sitegrade-worker/` | Optional Cloudflare Pages Functions / Workers for HTTP header and GPC inspection. |
 

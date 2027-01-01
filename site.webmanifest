@@ -4,8 +4,8 @@
   "description": "Software Developer Portfolio - Building tools for freedom & productivity.",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#0b0d10",
-  "background_color": "#0b0d10",
+  "theme_color": "#141518",
+  "background_color": "#141518",
   "orientation": "any",
   "icons": [
     {
