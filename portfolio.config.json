@@ -145,17 +145,25 @@
                   {
                       "id":  "deepcore",
                       "title":  "DeepCore",
-                      "tagline":  "Grounded Sci-Fi Industrial Mining Simulator",
-                      "description":  "Operate a remote mining expedition on NACRE-9. Direct autonomous drilling crews, hauling rigs, refining pipelines, and orbital logistics in a deep subterranean moon operation.",
+                      "tagline":  "Early Beta Lunar Industrial Mining Simulator",
+                      "description":  "Be the Boss of an autonomous lunar mining operation across 23 star systems and 38 claimable moons. Direct KESTREL M-01 rigs, MULE-4 haulers, conveyors, refineries, and cargo barges — built in Unity 6 URP for Windows.",
                       "websiteUrl":  "https://deepcore.xconflictionx.cc/",
-                      "image":  "games/assets/deepcore.svg",
-                      "status":  "In Development",
+                      "image":  "games/assets/deepcore.webp",
+                      "status":  "Early Beta",
                       "platforms":  [
                                         "Windows"
                                     ],
                       "genre":  "Industrial Sim",
                       "enabled":  true,
                       "links":  [
+                                    {
+                                        "label":  "Galaxy",
+                                        "url":  "https://deepcore.xconflictionx.cc/galaxy/"
+                                    },
+                                    {
+                                        "label":  "Guide",
+                                        "url":  "https://deepcore.xconflictionx.cc/guide/"
+                                    },
                                     {
                                         "label":  "GitHub",
                                         "url":  "https://github.com/xCONFLiCTiONx/DeepCore"
